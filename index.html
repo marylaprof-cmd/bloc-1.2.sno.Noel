@@ -1,0 +1,933 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Challenge de Noël – Marché d'Épinal en fête</title>
+<style>
+:root{color-scheme:light;
+--bg:#FFF8EE;--surface:#fff;--ink:#1D2A24;--muted:#56645C;--line:#E4D9C6;
+--green:#12372A;--green2:#1F6B3A;--red:#B3261E;--gold:#F2C14E;--snow:#fff;
+--p1:#1A3A5C;--p1l:#E6EEF6;--p2:#6A1B9A;--p2l:#F1E7F7;
+--good:#17693B;--goodl:#E1F3E7;--bad:#B3261E;--badl:#FBE7E5;--warn:#6B4F00;--warnl:#FFF3CC;--focus:#0B5FD8;
+--l0:#B3261E;--l0l:#FBE7E5;--l1:#C05B20;--l1l:#FDEEE3;--l2:#5E8A1F;--l2l:#EEF5DD;--l3:#17693B;--l3l:#DDF1E4;
+--f:'Segoe UI',Verdana,Arial,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--f);padding:0 16px 70px}
+h1,h2,h3,h4{line-height:1.2;margin:0 0 .4em}
+p{margin:0 0 .7em}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:940px;margin:0 auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* en-tête */
+.top{position:sticky;top:0;z-index:30;margin:0 -16px;background:linear-gradient(180deg,var(--green),#0C2A20);color:#fff;border-bottom:5px solid var(--red);overflow:hidden}
+.top .in{max-width:940px;margin:0 auto;padding:10px 16px 0;position:relative}
+.snow{position:absolute;inset:0;pointer-events:none}
+.snow span{position:absolute;top:-14px;color:#fff;opacity:.5;font-size:14px;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(120px) rotate(180deg)}}
+@media (prefers-reduced-motion:reduce){.snow span{animation:none;top:8px}}
+.row1{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;position:relative}
+.brand{font-weight:700;font-size:1.25rem;line-height:1.1}
+.brand small{display:block;color:#CDE3D5;font-weight:400;font-size:.8rem}
+.chronobox{display:flex;align-items:center;gap:8px}
+.chrono{font-variant-numeric:tabular-nums;font-weight:700;font-size:1.9rem;background:#071A13;border:2px solid var(--gold);color:var(--gold);border-radius:10px;padding:0 12px;min-width:112px;text-align:center;line-height:1.35}
+.chrono.warn{background:#5A3A00;color:#FFD34D;border-color:#FFB300}
+.chrono.crit{background:#6D1410;color:#fff;border-color:#FF6B5E;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.7}}
+@media (prefers-reduced-motion:reduce){.chrono.crit{animation:none}}
+.tbtn{background:var(--gold);color:#3A2A00;border:0;border-radius:8px;padding:7px 14px;font-weight:700;cursor:pointer}
+.tbtn.sec{background:transparent;color:#fff;border:1.5px solid #8FB9A0;font-weight:400}
+.score{display:flex;gap:10px}
+.cell{background:#071A13;border:1px solid #2B5B45;border-radius:8px;padding:1px 10px 3px;text-align:center;min-width:64px}
+.cell b{display:block;font-size:1.2rem;line-height:1.2;color:var(--gold)}
+.cell span{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:#A9CDB8}
+.alert{background:var(--gold);color:#3A2A00;font-weight:700;text-align:center;padding:4px 10px;font-size:.93rem;margin:6px -16px 0}
+.alert.end{background:var(--red);color:#fff}
+nav.tabs{display:flex;gap:2px;overflow-x:auto;margin-top:6px;position:relative}
+nav.tabs button{flex:0 0 auto;background:transparent;border:0;border-bottom:4px solid transparent;color:#BBD5C4;font-weight:700;padding:8px 12px;cursor:pointer;font-size:.97rem}
+nav.tabs button[aria-selected=true]{color:#fff;border-bottom-color:var(--gold)}
+nav.tabs button .ok{display:none;margin-left:5px;color:#8DE6A8}
+nav.tabs button.fin .ok{display:inline}
+nav.tabs button.pulse{animation:pulse 1s infinite;color:var(--gold)}
+@media (max-width:560px){.brand{font-size:1.05rem}.brand small{display:none}.score{display:none}.chrono{font-size:1.5rem;min-width:92px}.row1{flex-wrap:nowrap;justify-content:space-between}}
+main{padding-top:22px}
+section.page{display:none}
+section.page.on{display:block}
+/* cartes */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.card h3{font-size:1.3rem}
+.hero{display:flex;gap:16px;align-items:center;background:linear-gradient(135deg,#FFF 0%,#FDF1E0 100%);border:2px solid var(--gold);border-radius:16px;padding:18px;margin-bottom:16px}
+.hero h1{font-size:clamp(1.8rem,5vw,2.6rem);color:var(--green);margin-bottom:6px}
+.hero .tree{flex:0 0 auto;width:110px;height:110px}
+@media (max-width:560px){.hero .tree{display:none}}
+.lead{font-size:1.15rem}
+.bubble{background:#F4EBDA;border-radius:16px 16px 16px 4px;padding:12px 16px;margin:10px 0;max-width:70ch}
+.bubble .who{font-size:.85rem;color:var(--muted);margin-bottom:2px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:10px}
+.fields label,.lbl{display:block;font-weight:700;font-size:.93rem;margin-bottom:3px}
+input[type=text],select,textarea,input[type=number]{width:100%;border:2px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff}
+textarea{min-height:84px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--focus);outline:none}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;list-style:none;margin:8px 0 0;padding:0}
+.how li{background:#F4EBDA;border-radius:10px;padding:10px 12px;font-size:.95rem}
+.how b{display:block;font-size:1.05rem}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.legend div{border:2px dashed var(--line);border-radius:10px;padding:10px 12px;font-size:.95rem}
+.legend b{display:block}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:12px 0}
+.plan .m{border-radius:12px;padding:14px 16px;background:var(--a-l);border-top:8px solid var(--a)}
+.plan .m h3{font-size:1.25rem}
+.tag{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.btn{background:var(--a,var(--green2));color:#fff;border:0;border-radius:8px;padding:9px 18px;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn.red{background:var(--red)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.small{font-size:.9rem;color:var(--muted)}
+/* missions */
+.m1{--a:var(--p2);--a-l:var(--p2l)}
+.m2{--a:var(--p2);--a-l:var(--p2l)}
+.m3{--a:var(--p1);--a-l:var(--p1l)}
+.mb{--a:var(--green2);--a-l:#E5F2E6}
+.plan .m.mb{border-top-style:dashed}
+.mhead{background:var(--a);color:#fff;border-radius:14px;padding:18px 20px;margin-bottom:14px;position:relative;overflow:hidden}
+.mhead .tg{font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.85rem;opacity:.92}
+.mhead h2{font-size:clamp(1.7rem,5vw,2.4rem);margin:4px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{border:1.5px solid #fff;border-radius:99px;padding:0 10px;font-size:.84rem;font-weight:700}
+.postit{background:#FFF3A8;border-radius:4px 4px 14px 4px;padding:12px 16px;margin-bottom:14px;box-shadow:3px 4px 0 rgba(0,0,0,.12);transform:rotate(-.4deg);max-width:70ch}
+.postit .who{font-size:.85rem;color:#5B5000;font-weight:700;margin-bottom:2px}
+.sit{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:14px}
+@media(min-width:760px){.sit{grid-template-columns:3fr 2fr}}
+.box{border-radius:12px;padding:12px 16px;background:var(--a-l);border-left:6px solid var(--a)}
+.box h4{font-size:.95rem;letter-spacing:.09em;text-transform:uppercase;margin-bottom:4px}
+.box.q{background:var(--warnl);border-left-color:#B58900}
+.box ul{margin:4px 0 0;padding-left:1.2em}
+details.notions{background:#fff;border:2px solid var(--a);border-radius:12px;margin-bottom:14px}
+details.notions>summary{cursor:pointer;font-weight:700;padding:11px 16px;font-size:1.05rem;list-style:none}
+details.notions>summary::before{content:"📚 "}
+details.notions[open]>summary{border-bottom:1px solid var(--line)}
+.ncards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;padding:12px 14px 14px}
+.ncard{background:var(--a-l);border-radius:10px;padding:10px 14px;border-left:6px solid var(--a)}
+.ncard h4{font-size:1.02rem}
+.ncard p{margin:0 0 .4em;font-size:.95rem}
+.ncard .ex{background:#fff;border-radius:6px;padding:4px 10px;font-size:.9rem}
+.ncard.flash{animation:flash 1.4s}
+@keyframes flash{0%,60%{box-shadow:0 0 0 5px var(--gold)}100%{box-shadow:none}}
+.task{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:16px;overflow:hidden}
+.task>header{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;background:var(--a-l);padding:10px 16px;border-bottom:1px solid var(--line)}
+.task>header .n{background:var(--a);color:#fff;font-weight:700;font-size:1.1rem;border-radius:8px;min-width:46px;text-align:center;padding:2px 8px}
+.task>header h3{font-size:1.2rem;margin:0}
+.task>header .ref{margin-left:auto;font-size:.8rem;color:var(--muted);max-width:32ch;text-align:right}
+.task .body{padding:14px 16px 16px}
+.aids{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.aid{background:#fff;border:2px solid var(--a);color:var(--a);border-radius:99px;padding:3px 14px;font-weight:700;cursor:pointer;font-size:.93rem}
+.aid.sos{border-color:#C05B20;color:#C05B20}
+.aid.not{border-color:var(--green2);color:var(--green2)}
+.aid[disabled]{opacity:.5;cursor:default}
+.expl{background:var(--warnl);border-left:6px solid #B58900;border-radius:8px;padding:8px 14px;margin-bottom:10px}
+.hint{background:#FDEEE3;border-left:6px solid #C05B20;border-radius:8px;padding:8px 14px;margin-bottom:8px}
+.hint b{color:#9A4310}
+.bq{font-weight:700;margin:12px 0 4px}
+.irow{border-top:1px solid var(--line);padding:8px 0;display:grid;grid-template-columns:1fr;gap:6px}
+@media(min-width:700px){.irow.sel{grid-template-columns:1fr 300px;align-items:center}}
+.irow.ok{border-left:5px solid var(--good);padding-left:10px}
+.irow.ko{border-left:5px solid var(--bad);padding-left:10px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:5px 0;cursor:pointer}
+.opt input{margin-top:6px;width:18px;height:18px;flex:0 0 auto;accent-color:var(--a)}
+.fb{margin:4px 0 0;padding:5px 10px;border-radius:6px;font-size:.92rem;grid-column:1/-1}
+.fb.ok{background:var(--goodl);color:var(--good)}
+.fb.ko{background:var(--badl);color:var(--bad)}
+.res{font-weight:700}
+table.data{border-collapse:collapse;width:100%;font-size:.95rem;margin:6px 0}
+table.data th,table.data td{border:1px solid var(--line);padding:6px 10px;text-align:center}
+table.data th:first-child,table.data td:first-child{text-align:left}
+table.data th{background:var(--p2l)}
+.tblwrap{overflow-x:auto}
+.chart{display:flex;gap:18px;align-items:flex-end;height:150px;padding:8px 6px 0;border-bottom:2px solid var(--ink);margin:10px 0 4px;overflow-x:auto}
+.chart .day{display:flex;gap:3px;align-items:flex-end;height:100%;flex:1 0 auto;justify-content:center}
+.chart .bar{width:22px;border-radius:4px 4px 0 0}
+.cl{display:flex;gap:18px;font-size:.85rem;text-align:center}
+.cl span{flex:1 0 auto;min-width:100px}
+.lg{display:flex;flex-wrap:wrap;gap:10px;font-size:.85rem;margin-bottom:6px}
+.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px}
+.mail{border:2px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.mail .mh{background:#EEF1F5;padding:6px 12px;font-size:.85rem;color:#445}
+.mp{display:block;width:100%;text-align:left;background:#fff;border:2px dashed transparent;border-radius:8px;padding:8px 12px;cursor:pointer;color:#222;font-family:Arial,sans-serif}
+.mp:hover{border-color:#E38A00;background:#FFF8E5}
+.mp[aria-pressed=true]{border-color:var(--bad);background:var(--badl)}
+.mp.ok{border-color:var(--good)!important;background:var(--goodl)!important}
+.mp.ko{border-color:var(--bad)!important;background:var(--badl)!important}
+.review{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fff;margin:8px 0;box-shadow:0 1px 0 rgba(0,0,0,.05)}
+.review .stars{color:#E0A100;letter-spacing:2px}
+.model{margin-top:10px;border-left:6px solid var(--good);background:var(--goodl);border-radius:8px;padding:10px 14px}
+.model h4{color:var(--good);font-size:.95rem;text-transform:uppercase;letter-spacing:.07em}
+.model .mt{background:#fff;border-radius:6px;padding:8px 12px;margin:6px 0}
+.autochk label{display:flex;gap:10px;align-items:flex-start;padding:3px 0;cursor:pointer}
+.autochk input{margin-top:6px;width:18px;height:18px;accent-color:var(--good);flex:0 0 auto}
+/* auto-évaluation */
+.grow{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.grow .st{font-weight:700;margin-bottom:8px}
+.lv{display:grid;grid-template-columns:1fr;gap:6px}
+@media(min-width:760px){.lv{grid-template-columns:1fr 1fr}}
+.lv label{position:relative;display:block;border:2px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer;background:#fff;font-size:.92rem}
+.lv input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.lv .nm{display:block;font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:.82rem;margin-bottom:2px;color:var(--c)}
+.lv .l0{--c:var(--l0);--cl:var(--l0l)}.lv .l1{--c:var(--l1);--cl:var(--l1l)}.lv .l2{--c:var(--l2);--cl:var(--l2l)}.lv .l3{--c:var(--l3);--cl:var(--l3l)}
+.lv label{border-left:8px solid var(--c)}
+.lv label:has(input:checked){background:var(--cl);border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}
+.lv label:has(input:focus-visible){outline:3px solid var(--focus);outline-offset:2px}
+/* portfolio */
+.fiche{border:2px solid var(--c);border-radius:14px;overflow:hidden;margin-bottom:18px;background:#fff}
+.fiche .fh{background:var(--c);color:#fff;padding:10px 16px}
+.fiche .fh h3{margin:0;font-size:1.15rem}
+.fiche .stat{background:var(--cl);padding:6px 16px;font-size:.9rem;border-bottom:1px solid var(--line)}
+.fiche .fb2{padding:12px 16px;display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:760px){.fiche .fb2{grid-template-columns:1fr 1fr}.fiche .wide{grid-column:1/-1}}
+.fiche label{font-weight:700;font-size:.9rem;display:block;margin-bottom:2px}
+.fiche textarea{min-height:70px;overflow:hidden}
+.f1{--c:var(--p2);--cl:var(--p2l)}.f3{--c:var(--p1);--cl:var(--p1l)}.f2{--c:var(--p2);--cl:var(--p2l)}
+textarea.copy{min-height:140px;font-family:ui-monospace,Consolas,monospace;font-size:.85rem}
+.big{font-size:2.6rem;font-weight:700;line-height:1;color:var(--green2)}
+.en{background:#F2F2F2;border-left:6px solid var(--muted);border-radius:8px;padding:10px 16px;font-family:Georgia,'Times New Roman',serif;margin:8px 0}
+.en ol{margin:6px 0 0;padding-left:1.2em}
+.f4{--c:var(--green2);--cl:#E5F2E6}
+.fiche .fh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.fiche .fh .btn{background:#fff;color:var(--c);padding:5px 12px;font-size:.9rem}
+.cap{background:#E8F1FB;border-left:6px solid #0B5FD8;border-radius:8px;padding:8px 14px;margin-top:12px;font-size:.95rem}
+.capl label{display:flex;gap:10px;align-items:flex-start;padding:3px 0;cursor:pointer;font-weight:400;font-size:.95rem}
+.capl input{margin-top:5px;width:18px;height:18px;accent-color:var(--c);flex:0 0 auto}
+.lk{display:none}
+#tabs button.locked .lk{display:inline}
+#tabs button.locked{opacity:.75}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#16202B;color:#fff;border-radius:10px;padding:10px 18px;z-index:60;max-width:90vw;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.pv{display:none}
+@media print{
+ body{background:#fff;font-size:11pt;padding:0}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body>*:not(#printBox){display:none!important}
+ #printBox{display:block!important}
+}
+</style>
+</head>
+<body>
+<div class="top" role="banner"><div class="in">
+ <div class="snow" aria-hidden="true"></div>
+ <div class="row1">
+  <div class="brand">🎄 Challenge de Noël<small>Marché d'Épinal en fête · Mon portfolio de compétences</small></div>
+  <div class="chronobox">
+   <div class="chrono" id="chrono" role="timer" aria-label="Temps restant">55:00</div>
+   <button class="tbtn" id="tStart" type="button">Démarrer</button>
+   <button class="tbtn sec" id="tReset" type="button" aria-label="Remettre le chrono à zéro">↺</button>
+  </div>
+  <div class="score" aria-live="polite">
+   <div class="cell"><b id="xp">0</b><span>étoiles</span></div>
+   <div class="cell"><b id="mdone">0/3</b><span>missions</span></div>
+  </div>
+ </div>
+ <div class="alert" id="alert" hidden></div>
+ <nav class="tabs" id="tabs" role="tablist" aria-label="Rubriques">
+  <button role="tab" data-t="accueil">Accueil</button>
+  <button role="tab" data-t="m1">Mission 1<span class="ok" aria-hidden="true">✔</span></button>
+  <button role="tab" data-t="m2">Mission 2<span class="ok" aria-hidden="true">✔</span></button>
+  <button role="tab" data-t="m3">Mission 3<span class="ok" aria-hidden="true">✔</span></button>
+  <button role="tab" data-t="mb" id="tabMb" class="locked"><span class="lk" aria-hidden="true">🔒 </span>⭐ Bonus<span class="ok" aria-hidden="true">✔</span></button>
+  <button role="tab" data-t="portfolio" id="tabPf">Mon portfolio</button>
+ </nav>
+</div></div>
+<div class="sr" id="live" aria-live="polite"></div>
+
+<div class="wrap"><main id="main">
+
+<section class="page" id="p-accueil">
+ <div class="hero">
+  <div>
+   <h1>Le marché de Noël ouvre ce week-end&nbsp;!</h1>
+   <p class="lead">Tu es stagiaire dans l'association « Épinal en fête ». Il y a trois dossiers urgents : à toi de jouer, seul(e) à ton poste.</p>
+  </div>
+  <svg class="tree" viewBox="0 0 110 110" aria-hidden="true"><path d="M55 8l26 34H66l22 30H70l24 28H16l24-28H22l22-30H29z" fill="#1F6B3A"/><rect x="48" y="96" width="14" height="10" fill="#7A4A21"/><circle cx="55" cy="40" r="4" fill="#F2C14E"/><circle cx="42" cy="70" r="4" fill="#B3261E"/><circle cx="68" cy="62" r="4" fill="#F2C14E"/><circle cx="55" cy="86" r="4" fill="#B3261E"/><path d="M55 2l3 6 6 1-4 5 1 6-6-3-6 3 1-6-4-5 6-1z" fill="#F2C14E"/></svg>
+ </div>
+
+ <div class="card">
+  <div class="bubble"><div class="who">Message vocal de Noëlle Grandjean, coordinatrice du marché · 18 h 42</div>
+   « Allô ? C'est Noëlle. Le marché de Noël ouvre vendredi et il me reste trois urgences : le <b>Drive</b> de l'équipe est en pagaille, un bénévole <b>part</b> alors qu'une autre <b>arrive</b>, et il faut <b>annoncer le marché</b> sur les réseaux sociaux. Je te confie les trois. À la fin, tu gardes tes fiches : elles iront dans ton portfolio ! »
+  </div>
+  <p class="small">L'association, les bénévoles et les stands sont inventés pour le challenge.</p>
+  <div class="fields">
+   <div><label for="inPre">Ton prénom</label><input type="text" id="inPre" autocomplete="given-name"></div>
+   <div><label for="inNom">Ton nom</label><input type="text" id="inNom" autocomplete="family-name"></div>
+   <div><label for="inCl">Ta classe</label><input type="text" id="inCl" placeholder="MC SNO"></div>
+  </div>
+ </div>
+
+ <div class="card">
+  <h3>Comment ça marche ?</h3>
+  <ul class="how">
+   <li><b>1 · Tu lances le chrono</b>Tu as <span id="durTxt">55</span> minutes en tout. Le bouton « Démarrer » est en haut.</li>
+   <li><b>2 · Tu fais les 3 missions</b>Dans l'ordre que tu veux. Tu es seul(e) à ton poste.</li>
+   <li><b>3 · Tu vérifies</b>Tu cliques sur « Vérifier » : les corrections s'affichent et tu peux recommencer.</li>
+   <li><b>4 · Tu prépares ton portfolio</b>Dans les dernières minutes, tu complètes tes 3 fiches, tu ajoutes tes captures d'écran et tu enregistres.</li>
+  </ul>
+  <p class="small" style="margin-top:10px">Repère : environ 5 min pour lire · 13 min par mission · 11 min pour le portfolio.</p>
+ </div>
+
+ <div class="card">
+  <h3>Les boutons d'aide</h3>
+  <div class="legend">
+   <div><b>❓ Explique-moi</b>La consigne racontée avec des mots simples.</div>
+   <div><b>🆘 Coup de pouce</b>Un indice. Tu en as 3, du plus léger au plus fort.</div>
+   <div><b>📚 Notions de cours</b>Ce qu'il faut savoir pour réussir. Tu peux les relire quand tu veux.</div>
+  </div>
+  <p class="small" style="margin-top:10px">Tu gagnes des étoiles quand tes réponses sont justes. Tu ne perds jamais d'étoiles : demander de l'aide, c'est normal.</p>
+ </div>
+
+ <div class="card">
+  <h3>📸 Fais des captures d'écran</h3>
+  <p>Une capture d'écran est la <b>preuve</b> de ton travail : sans elle, ton portfolio est vide. À la fin de chaque défi, après avoir cliqué sur « Vérifier », fais une capture de ta page avec tes réponses et la correction.</p>
+  <ul class="how">
+   <li><b>Sur Windows</b>Touches <b>Windows + Maj + S</b>, puis dessine la zone.</li>
+   <li><b>Sur Mac</b>Touches <b>Maj + Cmd + 4</b>, puis dessine la zone.</li>
+   <li><b>Pour les ranger</b>Un dossier « Preuves », avec un nom clair : <b>Mission1_tache1-1.png</b>.</li>
+   <li><b>Pour les utiliser</b>Tu les ajoutes dans ton e-book ou ton Padlet, à côté du PDF de la mission.</li>
+  </ul>
+  <p class="small" style="margin-top:8px">Dans chaque défi, tu vois un rappel 📸 qui te dit quoi capturer. Dans ton portfolio, tu coches chaque capture quand elle est faite.</p>
+ </div>
+
+ <div class="plan">
+  <div class="m m1"><span class="tag">Bloc 2 · 2.2 · Individuel</span><h3>Mission 1 · Le Drive en pagaille</h3><p>Range les fichiers, règle les partages et lis les chiffres de vente.</p><button class="btn" data-go="m1" type="button">Commencer</button></div>
+  <div class="m m2"><span class="tag">Bloc 2 · 2.3 · Individuel</span><h3>Mission 2 · Départ, arrivée et faux colis</h3><p>Gère les accès d'un bénévole qui part et d'une qui arrive, puis démasque un faux mail.</p><button class="btn" data-go="m2" type="button">Commencer</button></div>
+  <div class="m m3"><span class="tag">Bloc 1 · 1.2 · Individuel</span><h3>Mission 3 · Le marché sur les réseaux</h3><p>Prépare l'annonce, sois bien trouvé sur Internet et réponds à un avis négatif.</p><button class="btn" data-go="m3" type="button">Commencer</button></div>
+  <div class="m mb"><span class="tag">⭐ Bonus · Bloc 3 · pour ceux qui ont fini</span><h3>Bonus · La hotline du marché</h3><p>Dépanne des bénévoles, protège leurs données et adapte un guide anglais. Il s'ouvre quand les 3 missions sont terminées.</p></div>
+ </div>
+
+ <details class="card">
+  <summary><b>Réglages (enseignante)</b></summary>
+  <div class="fields" style="max-width:420px">
+   <div><label for="durIn">Durée du chrono (minutes)</label><input type="number" id="durIn" min="10" max="180" value="55"></div>
+  </div>
+  <div class="actions"><button class="btn ghost" id="durBtn" type="button">Appliquer</button><span class="small" id="durMsg">Possible seulement quand le chrono n'est pas lancé. On peut aussi ajouter « ?min=50 » à l'adresse du fichier.</span></div>
+ </details>
+</section>
+
+<div id="missions"></div>
+
+<section class="page" id="p-portfolio">
+ <div class="hero">
+  <div>
+   <h1>Mon portfolio</h1>
+   <p class="lead">Une fiche par mission, déjà pré-remplie avec ce que tu viens de faire. Complète ton bilan, puis exporte chaque mission en PDF : c'est un vrai dossier de mission professionnel, à déposer dans ton portfolio.</p>
+  </div>
+ </div>
+ <div class="card">
+  <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end">
+   <div><div class="big" id="bXp">0</div><span class="small">étoiles gagnées</span></div>
+   <div><div class="big" id="bMis">0/3</div><span class="small">missions terminées</span></div>
+   <div><div class="big" id="bHint">0</div><span class="small">coups de pouce utilisés</span></div>
+  </div>
+ </div>
+ <div id="fiches"></div>
+ <div class="card">
+  <h3>Enregistrer mon portfolio</h3>
+  <p class="small">Dépose ensuite tes PDF dans ton e-book ou ton Padlet, <b>avec tes captures d'écran</b> : elles prouvent ce que tu as fait.</p>
+  <div class="actions">
+   <button class="btn" id="pfPrint" type="button">📄 Tout exporter en PDF</button>
+   <button class="btn ghost" id="pfCopy" type="button">📋 Copier le texte</button>
+   <button class="btn ghost" id="pfJson" type="button">⬇ Télécharger mon fichier pour l'enseignante</button>
+   <span class="res" id="pfRes"></span>
+  </div>
+  <textarea class="copy" id="pfText" readonly aria-label="Texte de mon portfolio" style="margin-top:12px"></textarea>
+ </div>
+ <div class="card">
+  <button class="btn ghost" id="resetBtn" type="button">Tout effacer et recommencer</button>
+  <p class="fb ko" id="resetAsk" hidden style="margin-top:10px">Tout effacer sur cet appareil ? <button class="btn red" id="resetYes" type="button">Oui, tout effacer</button> <button class="btn ghost" id="resetNo" type="button">Non, je garde</button></p>
+ </div>
+</section>
+
+</main></div>
+<div class="pv" id="printBox"></div>
+<div id="toast" role="status" hidden></div>
+<script>
+/* ================= DONNÉES ================= */
+const LV=["Très insuffisant","Insuffisant","Satisfaisant","Très satisfaisant"];
+
+const VENTES={jours:["Vendredi","Samedi","Dimanche"],stands:[
+ {n:"Vin chaud",c:"#B3261E",v:[120,210,180]},
+ {n:"Crêpes",c:"#E0A100",v:[90,260,200]},
+ {n:"Chocolat chaud",c:"#7A4A21",v:[80,150,140]},
+ {n:"Décorations",c:"#1F6B3A",v:[40,110,95]}]};
+
+const MISSIONS=[
+{id:"m1",num:1,bloc:"Bloc 2",act:"2.2",title:"Le Drive en pagaille",
+ tag:"Mission 1 · Bloc 2 · Participer à la gestion des services logiciels",
+ sub:"Personne ne retrouve rien dans le Drive de l'équipe. Mets de l'ordre, règle qui voit quoi, et lis les chiffres de vente.",
+ chips:["2.2","3 défis","Individuel"],
+ who:"Noëlle Grandjean, coordinatrice",
+ post:"« Salut, Noëlle ici ! Plus personne ne retrouve rien dans notre Drive, et j'ai besoin de savoir quel stand vend le mieux pour commander le stock de demain. Tu peux ranger, régler qui a accès à quoi, et me lire les chiffres ? Merci ! »",
+ comp:"Participer à la gestion des outils bureautiques, collaboratifs et nomades (2.2)",
+ taches:["Stocker, organiser, partager et diffuser des documents","Participer aux traitements de données pour les analyser et les interpréter"],
+ sit:"Le Drive de l'équipe du marché contient une quarantaine de fichiers mélangés, avec des noms comme « affiche FINAL (2).pdf ». Les bénévoles, le trésorier et les exposants y ont tous accès, sans règle. Et les ventes de la semaine d'essai sont dans un tableau que personne n'a analysé.",
+ prob:"Comment faire en sorte que l'équipe retrouve vite ses documents, que chacun n'accède qu'à ce dont il a besoin, et que les chiffres aident à décider ?",
+ notions:[
+  {id:"m1n1",t:"L'arborescence",p:"C'est l'organisation en dossiers. On range par thème, avec 2 ou 3 niveaux au maximum.",ex:"Marché 2026 › Finances › Factures"},
+  {id:"m1n2",t:"La règle de nommage",p:"Un bon nom se comprend sans ouvrir le fichier : date, sujet, version. Pas d'espaces inutiles, jamais « FINAL (2) ».",ex:"2026-12_Affiche-marche_V3.pdf"},
+  {id:"m1n3",t:"Les droits de partage",p:"Lecteur : il voit. Commentateur : il voit et commente. Éditeur : il modifie. On applique le « juste nécessaire » : seulement les droits dont la personne a besoin. Un lien public, seulement pour ce qui est fait pour être vu.",ex:"Comptabilité : seulement le trésorier."},
+  {id:"m1n4",t:"Traiter des données",p:"Additionner pour obtenir un total. Comparer pour trouver le meilleur et le moins bon. Interpréter, c'est dire ce que les chiffres veulent dire et ce qu'on décide.",ex:"Le samedi vend 2 fois plus : on prévoit plus de stock le samedi."}
+ ],
+ tasks:[
+ {id:"1.1",title:"Range les fichiers",ref:"Stocker et organiser des documents",notion:"m1n1",
+  explain:"Tu dois mettre chaque fichier dans le dossier où l'équipe le cherchera naturellement. Ensuite, tu choisis le meilleur nom pour un fichier : un nom qu'on comprend sans l'ouvrir.",
+  hints:["Pense au thème du fichier : de quoi parle-t-il ? Argent, personnes, communication ou partenaires ?","L'affiche et les photos servent à faire connaître le marché. Quel dossier choisir ?","Facture et devis → Finances. Liste de bénévoles → Bénévoles. Contrat d'un stand → Exposants. Pour le nom : date + sujet + version."],
+  blocks:[
+   {t:"cls",q:"Dans quel dossier ranges-tu chaque fichier ?",opts:[["","Choisis…"],["com","Communication"],["fin","Finances"],["ben","Bénévoles"],["exp","Exposants"]],items:[
+    {t:"Facture-fournisseur-vin-chaud.pdf",a:"fin",why:"Une facture parle d'argent : Finances."},
+    {t:"Liste-benevoles-planning.xlsx",a:"ben",why:"Ce sont des informations sur les bénévoles."},
+    {t:"Affiche-marche-v3.pdf",a:"com",why:"L'affiche sert à communiquer sur le marché."},
+    {t:"Contrat-exposant-creperie.pdf",a:"exp",why:"Un contrat avec un stand : dossier Exposants."},
+    {t:"Photos-inauguration.zip",a:"com",why:"Des photos pour la communication."},
+    {t:"Devis-chalets.pdf",a:"fin",why:"Un devis est un document d'argent : Finances."}]},
+   {t:"mcq",q:"Quel est le meilleur nom pour la 3e version de l'affiche du marché de décembre 2026 ?",opts:["affiche FINAL (2).pdf","2026-12_Affiche-marche_V3.pdf","Affiche du marché de Noël nouvelle version.pdf"],a:1,why:"Date + sujet + version, sans espaces inutiles : on comprend tout sans ouvrir le fichier."}]},
+ {id:"1.2",title:"Règle les partages",ref:"Partager et diffuser des documents",notion:"m1n3",
+  explain:"Pour chaque document, tu choisis qui peut le voir ou le modifier. La règle : chacun a seulement ce dont il a besoin.",
+  hints:["Demande-toi : qui doit voir ce document ? Qui doit pouvoir le modifier ?","Les listes avec des noms et des téléphones sont des données personnelles : accès très limité.","Comptabilité → le trésorier. Planning → tout le monde lit. Affiche → public. Liste des exposants → Noëlle seule."],
+  blocks:[
+   {t:"cls",q:"Qui a accès à chaque document ?",opts:[["","Choisis…"],["coord","Seulement Noëlle (elle modifie)"],["tres","Seulement Hugo, le trésorier (il modifie)"],["lire","Toute l'équipe peut lire"],["pub","Public : toute personne avec le lien"]],items:[
+    {t:"Comptabilité du marché (recettes et dépenses)",a:"tres",why:"Les finances regardent le trésorier."},
+    {t:"Planning des bénévoles",a:"lire",why:"Tout le monde doit pouvoir le consulter."},
+    {t:"Affiche du marché",a:"pub",why:"Elle est faite pour être vue par tout le monde."},
+    {t:"Liste des exposants (adresses et téléphones)",a:"coord",why:"Données personnelles : accès réservé à la coordinatrice."}]}]},
+ {id:"1.3",title:"Lis les chiffres de vente",ref:"Traiter des données pour les analyser",notion:"m1n4",
+  explain:"Tu lis le tableau des ventes du week-end d'essai. Tu calcules des totaux, puis tu écris un conseil pour Noëlle qui s'appuie sur les chiffres.",
+  hints:["Un total par stand = tu additionnes une ligne. Un total par jour = tu additionnes une colonne.","Crêpes : 90 + 260 + 200. Pour le samedi, additionne les 4 stands : 210 + 260 + 150 + 110.","Crêpes = 550 · Samedi = 730 · Total du week-end = 330 + 730 + 615 = 1 675."],
+  blocks:[
+   {t:"ventes"},
+   {t:"num",q:"Calcule les totaux.",items:[
+    {q:"Total des crêpes vendues sur les 3 jours",a:550,why:"90 + 260 + 200 = 550."},
+    {q:"Total de tous les stands le samedi",a:730,why:"210 + 260 + 150 + 110 = 730."},
+    {q:"Total de tous les stands sur tout le week-end",a:1675,why:"330 (vendredi) + 730 (samedi) + 615 (dimanche) = 1 675."}]},
+   {t:"mcq",q:"Le samedi est le jour qui vend le plus. Que conseilles-tu à Noëlle ?",opts:["Prévoir plus de stock et plus de bénévoles le samedi","Fermer les stands le samedi","Ne rien changer"],a:0,why:"Les chiffres montrent un pic le samedi : on adapte le stock et l'équipe."},
+   {t:"write",id:"w13",label:"Écris ton conseil à Noëlle en 2 phrases.",ph:"Noëlle, le jour qui vend le plus est… Je te conseille de…",
+    model:"« Noëlle, le samedi est le jour le plus fort avec 730 ventes, et les crêpes sont le stand n°1 avec 550 ventes. Je te conseille de prévoir plus de pâte et un bénévole en plus au stand crêpes le samedi. »",
+    checks:["Je cite au moins un chiffre","Je dis ce que ça veut dire (jour ou stand le plus fort)","Je propose une décision utile"]}]}
+ ],
+ auto:[
+  {c:"Stocker, organiser, partager et diffuser des documents",lv:["Je n'arrive pas à classer les fichiers ni à choisir qui y a accès.","Je range quelques fichiers mais je me trompe souvent sur les dossiers ou les droits.","Je classe presque tous les fichiers, je choisis un bon nom et je règle correctement les partages principaux.","Je range sans erreur, j'applique la règle de nommage et je peux expliquer pourquoi chacun a ce droit (juste nécessaire)."]},
+  {c:"Participer aux traitements de données pour les analyser et les interpréter",lv:["Je ne sais pas lire le tableau des ventes.","Je fais des totaux mais j'ai des erreurs et je ne tire pas de conclusion.","Mes calculs sont justes et je dis quel stand ou quel jour est le plus fort.","Mes calculs sont justes et je conseille une décision appuyée par des chiffres."]}
+ ],
+ pf:{titre:"Ranger le Drive, régler les partages et analyser les ventes · Activité 2.2",
+  idee:"La coordinatrice du marché de Noël ne retrouvait plus ses documents et voulait savoir quel stand vend le mieux pour commander son stock.",
+  obj:"Que l'équipe retrouve vite ses documents, que chacun ait seulement les accès utiles, et décider avec des chiffres. Cible : l'équipe des bénévoles et la coordinatrice.",
+  etapes:"1) J'ai classé les fichiers dans les bons dossiers et choisi un nom clair.\n2) J'ai réglé les partages selon le « juste nécessaire ».\n3) J'ai calculé les totaux du tableau des ventes et conseillé la coordinatrice.",
+  outils:"Drive (simulé), tableur (tableau des ventes), règle de nommage",
+  preuves:"Captures d'écran des tâches 1.1, 1.2 et 1.3 (mes réponses et les corrections visibles) ; tableau des ventes"}
+},
+
+{id:"m2",num:2,bloc:"Bloc 2",act:"2.3",title:"Départ, arrivée et faux colis",
+ tag:"Mission 2 · Bloc 2 · Participer à la gestion des services logiciels",
+ sub:"Un bénévole part, une autre arrive, et un mail très pressé tombe dans la boîte de l'équipe. Protège les accès.",
+ chips:["2.3","3 défis","Individuel"],
+ who:"Noëlle Grandjean, coordinatrice",
+ post:"« Noëlle encore ! Théo, du stand crêpes, nous quitte ce soir et Inès arrive demain. Je veux que tout soit propre côté accès. Et j'ai reçu un mail de livraison très bizarre… Tu t'en occupes ? »",
+ comp:"Contribuer à la sécurité du système d'information de l'organisation (2.3)",
+ taches:["Participer à la mise en place de procédures de sécurité numérique","Gérer les profils utilisateur et les autorisations d'accès"],
+ sit:"L'association utilise un Drive, une messagerie et la page Facebook du marché. Théo connaît les mots de passe de plusieurs comptes. Inès, nouvelle bénévole au stand crêpes, doit être opérationnelle demain. Un mail « colis du Père Noël » vient d'arriver à l'adresse de l'association.",
+ prob:"Comment donner à chacun les accès utiles, retirer ceux de quelqu'un qui part, et éviter que l'équipe tombe dans un piège par mail ?",
+ notions:[
+  {id:"m2n1",t:"Profil utilisateur et droits",p:"Un compte = une personne. Ses droits dépendent de son rôle. Principe du « juste nécessaire » : on donne le minimum utile.",ex:"Inès (stand crêpes) : lit le planning, modifie la fiche recettes, n'a pas accès à la compta."},
+  {id:"m2n2",t:"Arrivée et départ",p:"Arrivée : créer le compte, donner les droits utiles, mot de passe provisoire à changer, noter. Départ : retirer les accès, changer les mots de passe partagés, récupérer les fichiers, noter dans le journal. Jamais de compte actif « au cas où ».",ex:"Journal : 11/12 · compte de Théo fermé · fichiers transférés à Noëlle."},
+  {id:"m2n3",t:"Un mot de passe solide",p:"Long (12 caractères ou plus), unique pour chaque service, facile à retenir sous forme de phrase. Jamais envoyé par SMS ni écrit dans un fichier partagé. On ajoute la double vérification (code sur le téléphone).",ex:"Marche-Epinal-Chalet-2026!"},
+  {id:"m2n4",t:"Reconnaître un faux mail (hameçonnage)",p:"Signes : expéditeur étrange, urgence ou menace, lien vers un autre site, demande de mot de passe, salutation vague. Réflexe : je ne clique pas, je ne réponds pas, je signale, je supprime.",ex:"« Confirmez vos identifiants dans l'heure ! » = piège."}
+ ],
+ tasks:[
+ {id:"2.1",title:"Les accès d'Inès",ref:"Gérer les profils et les autorisations",notion:"m2n1",
+  explain:"Inès arrive demain. Tu choisis, pour chaque outil, le niveau d'accès dont elle a vraiment besoin. Puis tu choisis comment lui donner son mot de passe, et le mot de passe le plus solide.",
+  hints:["Pour chaque outil, demande-toi : est-ce que son travail au stand crêpes en a besoin ?","Elle doit lire le planning, modifier sa fiche recettes, et ne pas voir la compta ni les données personnelles des exposants.","Planning → Lecture. Compta → Aucun. Liste des exposants → Aucun. Fiche recettes → Modification."],
+  blocks:[
+   {t:"cls",q:"Quel accès donnes-tu à Inès ?",opts:[["","Choisis…"],["non","Aucun accès"],["lec","Lecture seule"],["mod","Modification"]],items:[
+    {t:"Planning des stands",a:"lec",why:"Elle doit le consulter, pas le modifier."},
+    {t:"Comptabilité",a:"non",why:"Elle n'en a pas besoin pour son travail."},
+    {t:"Liste des exposants (données personnelles)",a:"non",why:"Données personnelles : pas d'accès sans nécessité."},
+    {t:"Fiche recettes du stand crêpes",a:"mod",why:"Elle la met à jour : elle a besoin de modifier."}]},
+   {t:"mcq",q:"Comment Inès reçoit-elle son mot de passe ?",opts:["Je lui envoie son mot de passe définitif par SMS","Je lui donne un mot de passe provisoire qu'elle changera à sa première connexion","Je lui donne le mot de passe de Théo"],a:1,why:"Provisoire, à changer : seule Inès doit connaître son mot de passe final."},
+   {t:"mcq",q:"Quel mot de passe est le plus solide pour Inès ?",opts:["noel2026","Marche-Epinal-Chalet-2026!","Azerty123","Epinal88"],a:1,why:"Il est long, mélange plusieurs mots, un chiffre et un signe, et ne se devine pas."}]},
+ {id:"2.2",title:"Le départ de Théo",ref:"Procédures de sécurité numérique",notion:"m2n2",
+  explain:"Théo quitte l'association ce soir. Coche uniquement les actions qu'il faut faire. Attention : certaines actions sont des pièges.",
+  hints:["Un compte qui reste ouvert, c'est une porte ouverte. Pense à tout ce que Théo peut encore utiliser.","Il faut retirer des accès et changer des mots de passe, mais aussi récupérer ses fichiers sans les supprimer à l'aveugle.","À faire : retirer les accès · changer le mot de passe de la page Facebook · transférer ses fichiers · noter dans le journal."],
+  blocks:[
+   {t:"multi",q:"Coche les bonnes actions.",items:[
+    {t:"Retirer ses accès au Drive et à la messagerie.",ok:true,why:"Un départ = fin des accès."},
+    {t:"Changer le mot de passe de la page Facebook du marché qu'il connaissait.",ok:true,why:"Un mot de passe connu d'un ancien doit être changé."},
+    {t:"Transférer ses fichiers à Noëlle avant de fermer son compte.",ok:true,why:"On ne perd pas le travail de l'équipe."},
+    {t:"Noter dans le journal : la date, ce qui a été fait et pourquoi.",ok:true,why:"On garde une trace de la procédure."},
+    {t:"Laisser son compte actif « au cas où il reviendrait ».",ok:false,why:"Un compte inutile est un risque de sécurité."},
+    {t:"Supprimer tous ses fichiers sans les regarder.",ok:false,why:"On pourrait perdre des documents utiles."},
+    {t:"Lui demander de nous envoyer ses mots de passe par SMS.",ok:false,why:"On ne fait jamais circuler des mots de passe par SMS."},
+    {t:"Raconter à toute l'équipe pourquoi il part.",ok:false,why:"Ce n'est pas une information à diffuser."}]},
+   {t:"write",id:"w22",label:"Écris en 3 lignes la procédure de départ à afficher dans le local de l'association.",ph:"Quand un bénévole quitte l'association : 1) … 2) … 3) …",
+    model:"« Quand un bénévole quitte l'association : 1) on retire ses accès (Drive, messagerie) le jour de son départ ; 2) on change les mots de passe qu'il connaissait et on récupère ses fichiers ; 3) on note la date et les actions dans le journal. »",
+    checks:["Je cite le retrait des accès","Je cite les mots de passe ou les fichiers","Je pense à noter dans le journal"]}]},
+ {id:"2.3",title:"Le mail du colis du Père Noël",ref:"Procédures de sécurité numérique",notion:"m2n4",
+  explain:"Tu lis un mail reçu par l'association. Clique sur les parties qui te paraissent suspectes (elles deviennent rouges). Attention : une partie du mail est normale. Ensuite, choisis la bonne réaction.",
+  hints:["Regarde qui écrit, comment le mail te presse, et ce qu'il te demande de faire.","Un vrai transporteur ne demande jamais ton mot de passe, et ne menace pas de « détruire » un colis en une heure.","5 parties sont suspectes : l'expéditeur, l'objet urgent, la salutation vague, la demande de mot de passe, le lien. L'heure d'envoi est normale."],
+  blocks:[
+   {t:"hot",q:"Clique sur les parties suspectes.",parts:[
+    {id:"a",t:"<b>De :</b> colis-pere-noel@livraison-express-xmas.example",sus:true,why:"Adresse inconnue, qui ne correspond à aucun vrai transporteur."},
+    {id:"b",t:"<b>Objet :</b> URGENT : votre colis sera détruit dans 1 heure !",sus:true,why:"Urgence et menace pour te faire agir vite."},
+    {id:"c",t:"Bonjour cher client,",sus:true,why:"Salutation vague : le faux mail ne connaît pas ton nom."},
+    {id:"d",t:"Pour éviter la destruction, confirmez votre identifiant et votre mot de passe.",sus:true,why:"On ne demande jamais un mot de passe par mail."},
+    {id:"e",t:"Cliquez ici : http://suivi-colis-xmas.example/connexion",sus:true,why:"Le lien mène vers un site qui n'est pas celui d'un vrai transporteur."},
+    {id:"f",t:"<span class=\"small\">Mail reçu un mardi à 8 h 02</span>",sus:false,why:"Une heure d'envoi normale ne prouve rien."}]},
+   {t:"mcq",q:"Que fais-tu en premier ?",opts:["Je clique sur le lien pour vérifier s'il est vrai","Je ne clique pas, je ne réponds pas, je préviens Noëlle puis je supprime le mail","Je transfère le mail à toute l'équipe pour avoir leur avis"],a:1,why:"On ne clique pas, on ne répond pas, on signale puis on supprime."}]}
+ ],
+ auto:[
+  {c:"Participer à la mise en place de procédures de sécurité numérique",lv:["Je ne sais pas reconnaître un faux mail ni choisir un mot de passe solide.","Je repère un ou deux signes d'un faux mail, mais pas toujours la bonne réaction.","Je repère les signes principaux, je choisis la bonne réaction et un mot de passe solide.","Je repère tous les signes, j'explique pourquoi chacun est suspect et je sais comment protéger l'équipe."]},
+  {c:"Gérer les profils utilisateur et les autorisations d'accès",lv:["Je donne les mêmes accès à tout le monde.","Je donne parfois trop d'accès ou j'oublie d'en retirer.","Je donne les accès utiles et je retire ceux de la personne qui part.","J'applique le juste nécessaire, je pense à tout (accès, mots de passe, fichiers, journal) et je justifie mes choix."]}
+ ],
+ pf:{titre:"Gérer les accès d'une arrivée et d'un départ, et repérer un faux mail · Activité 2.3",
+  idee:"Un bénévole quittait l'association et une autre arrivait : il fallait régler les accès. Un faux mail de livraison est aussi arrivé.",
+  obj:"Que chacun ait seulement les accès utiles, que l'ancien bénévole n'en ait plus, et que l'équipe ne tombe pas dans le piège du faux mail. Cible : l'équipe de l'association.",
+  etapes:"1) J'ai choisi les accès de la nouvelle bénévole selon le « juste nécessaire ».\n2) J'ai listé les actions pour le départ (accès, mots de passe, fichiers, journal).\n3) J'ai repéré les signes du faux mail et choisi la bonne réaction.",
+  outils:"Gestion des comptes et des droits (simulée), messagerie, journal des accès",
+  preuves:"Captures d'écran des tâches 2.1, 2.2 et 2.3 (mes réponses et les corrections visibles) ; liste des actions de départ"}
+},
+
+{id:"m3",num:3,bloc:"Bloc 1",act:"1.2",title:"Le marché sur les réseaux",
+ tag:"Mission 3 · Bloc 1 · Contribuer à la présence en ligne",
+ sub:"Annonce le marché sur les réseaux, fais en sorte qu'on te trouve sur Internet et réponds à un avis négatif.",
+ chips:["1.2","3 défis","Individuel"],
+ who:"Noëlle Grandjean, coordinatrice",
+ post:"« Noëlle ! Il faut annoncer le marché sur la page de l'association, avec un beau visuel, et surtout qu'on nous trouve facilement sur Internet. Et un avis pas sympa est tombé hier : je compte sur toi pour répondre comme il faut ! »",
+ comp:"Participer à la valorisation de la présence de l'organisation sur les médias sociaux (1.2)",
+ taches:["Mettre en ligne des contenus conformes à l'image de l'organisation","Suivre et optimiser le référencement","Surveiller l'e-réputation de l'organisation"],
+ sit:"Le marché ouvre vendredi 11 décembre à 17 h sur la place du marché. L'association a une page sur les réseaux sociaux, mais peu de monde la suit. Une cliente a laissé hier un avis à 2 étoiles sur le stand de crêpes.",
+ prob:"Comment annoncer le marché de façon attractive et conforme, être bien trouvé sur Internet, et répondre à une cliente mécontente sans abîmer l'image de l'association ?",
+ notions:[
+  {id:"m3n1",t:"L'image de l'organisation",p:"Chaque publication respecte le logo, les couleurs et le ton de l'association. Une annonce donne toujours : quoi, quand, où, comment.",ex:"Marché de Noël · vendredi 11/12 à 17 h · place du marché · entrée gratuite."},
+  {id:"m3n2",t:"Le droit à l'image",p:"On ne publie pas la photo d'une personne reconnaissable sans son accord. Pour un mineur, il faut l'autorisation écrite des parents. Une image trouvée sur Internet n'est pas libre de droits par défaut.",ex:"Photo d'enfant reconnaissable = autorisation écrite des parents."},
+  {id:"m3n3",t:"Le référencement",p:"C'est faire en sorte d'être trouvé sur Internet. On utilise les mots que les gens tapent (mots-clés) dans le titre et la description, et des hashtags utiles. On les place de façon naturelle.",ex:"« marché de Noël Épinal 2026 » · #MarchéDeNoël"},
+  {id:"m3n4",t:"L'e-réputation",p:"C'est l'image de l'organisation sur Internet (avis, commentaires). On surveille, on répond vite, avec politesse, sans accuser. On s'excuse si besoin, on propose une solution et un contact en privé. Jamais de dispute en public.",ex:"« Merci pour votre retour, toutes nos excuses… »"}
+ ],
+ tasks:[
+ {id:"3.1",title:"Prépare la publication",ref:"Contenus conformes à l'image de l'organisation",notion:"m3n1",
+  explain:"Tu choisis le bon visuel et la bonne légende pour annoncer le marché. Puis tu écris ta propre légende.",
+  hints:["Un visuel doit respecter l'image de l'association et les droits des personnes.","Une bonne légende donne la date, l'heure et le lieu, avec un ton chaleureux et quelques hashtags.","Visuel : l'affiche officielle avec le logo. Légende : celle qui donne date, heure, lieu et hashtags."],
+  blocks:[
+   {t:"mcq",q:"Quel visuel publies-tu ?",opts:["Une photo d'un enfant du quartier, bien reconnaissable, trouvée dans un groupe de parents","L'affiche officielle avec le logo et les couleurs de l'association","Une image trouvée sur un moteur de recherche, sans savoir d'où elle vient"],a:1,why:"L'affiche officielle respecte l'image de l'association et n'oblige à demander l'accord de personne."},
+   {t:"mcq",q:"Quelle légende est la meilleure ?",opts:["Venez nombreux !!!","🎄 Le marché de Noël d'Épinal ouvre vendredi 11 décembre à 17 h sur la place du marché : chalets, crêpes et vin chaud jusqu'à dimanche. Entrée gratuite ! #MarchéDeNoël #Épinal","Marché de Noël, on vous attend sur la place, on a plein de trucs, passez nous voir un jour"],a:1,why:"Elle donne date, heure, lieu et infos utiles, avec un ton chaleureux et des hashtags."},
+   {t:"write",id:"w31",label:"Écris ta propre légende (3 phrases maximum).",ph:"Le marché de Noël ouvre…",
+    model:"« 🎄 Le marché de Noël d'Épinal en fête ouvre ses chalets vendredi 11 décembre à 17 h, sur la place du marché ! Au programme : crêpes, vin chaud et idées cadeaux jusqu'à dimanche. On vous attend nombreux ! #MarchéDeNoël #Épinal »",
+    checks:["Elle donne la date et l'heure","Elle dit où ça se passe","Elle donne envie et contient 2 hashtags"]}]},
+ {id:"3.2",title:"Sois bien trouvé sur Internet",ref:"Suivre et optimiser le référencement",notion:"m3n3",
+  explain:"Quand quelqu'un cherche le marché sur Internet, il tape des mots précis. Tu choisis les mots-clés et hashtags les plus utiles, puis tu dis où les placer.",
+  hints:["Mets-toi à la place d'une famille qui cherche une sortie : que tape-t-elle ?","Les bons mots-clés sont précis : ils contiennent le lieu, l'événement ou l'année.","À cocher : « marché de Noël Épinal 2026 », « horaires marché de Noël Épinal », #MarchéDeNoël, #Épinal."],
+  blocks:[
+   {t:"multi",q:"Coche les 4 mots-clés ou hashtags les plus utiles.",items:[
+    {t:"marché de Noël Épinal 2026",ok:true,why:"Précis : événement, lieu, année."},
+    {t:"horaires marché de Noël Épinal",ok:true,why:"C'est ce que les familles tapent pour s'organiser."},
+    {t:"#MarchéDeNoël",ok:true,why:"Un hashtag connu et en rapport avec l'événement."},
+    {t:"#Épinal",ok:true,why:"Il rattache la publication à la ville."},
+    {t:"super événement incroyable",ok:false,why:"Personne ne tape cela pour chercher un marché."},
+    {t:"#jesuisfatigué",ok:false,why:"Sans rapport avec le marché."},
+    {t:"cadeau",ok:false,why:"Trop vague : des millions de résultats."},
+    {t:"page12-final",ok:false,why:"Ce n'est pas un mot que les gens recherchent."}]},
+   {t:"mcq",q:"Où places-tu ces mots-clés pour qu'ils servent ?",opts:["Dans le titre et la description de la page, de façon naturelle","Cachés en blanc sur fond blanc","Répétés 50 fois dans la publication"],a:0,why:"Placés naturellement dans le titre et le texte, ils aident les moteurs de recherche et restent lisibles."}]},
+ {id:"3.3",title:"L'avis négatif",ref:"Surveiller l'e-réputation de l'organisation",notion:"m3n4",
+  explain:"Une cliente a laissé un avis négatif. Tu choisis la meilleure réponse, puis tu écris ta propre réponse, polie et utile.",
+  hints:["Une réponse publique est lue par tous les futurs clients, pas seulement par Camille.","Une bonne réponse remercie, s'excuse, propose une solution et invite à écrire en privé.","Reste poli, ne reproche rien à la cliente et ne te défends pas sur un ton agressif."],
+  blocks:[
+   {t:"avis"},
+   {t:"mcq",q:"Quelle réponse publies-tu ?",opts:["Vous n'aviez qu'à venir plus tôt, il y avait du monde.","Bonjour Camille, merci pour votre retour et toutes nos excuses pour cette attente. Nous allons renforcer l'équipe aux heures de pointe. Écrivez-nous en message privé pour que nous puissions faire un geste. L'équipe du marché","On ne répond pas, ça va passer."],a:1,why:"Elle remercie, s'excuse, propose une solution et un contact privé, sans accuser la cliente."},
+   {t:"write",id:"w33",label:"Réécris la réponse avec tes mots (3 phrases maximum).",ph:"Bonjour Camille, merci…",
+    model:"« Bonjour Camille, merci d'avoir pris le temps de nous écrire et pardon pour cette longue attente. Nous allons ajouter un bénévole au stand aux heures de forte affluence. Pouvez-vous nous contacter en message privé pour que nous vous offrions une crêpe ? »",
+    checks:["Je remercie et je m'excuse","Je propose une solution ou un contact privé","Je reste poli, sans accuser la cliente"]}]}
+ ],
+ auto:[
+  {c:"Mettre en ligne des contenus conformes à l'image de l'organisation",lv:["Mon contenu manque d'informations et ne respecte ni le logo ni le droit à l'image.","Il manque des informations ou une règle (logo, droit à l'image).","Mon contenu donne les informations principales et respecte l'image de l'association.","Mon contenu est complet, attractif, conforme (logo, droit à l'image) et adapté au public."]},
+  {c:"Suivre et optimiser le référencement",lv:["Je ne sais pas ce qu'est un mot-clé.","Je choisis quelques mots-clés mais certains sont trop vagues.","Je choisis les bons mots-clés et je sais où les placer.","Je choisis les bons mots-clés, je sais où les placer et comment vérifier que la page est bien trouvée."]},
+  {c:"Surveiller l'e-réputation de l'organisation",lv:["Je ne réponds pas à l'avis ou je réponds de façon agressive.","Je réponds poliment mais sans proposer de solution.","Je remercie, je m'excuse et je propose une solution.","Ma réponse est polie, factuelle, propose une solution ou un contact privé et protège l'image de l'association."]}
+ ],
+ pf:{titre:"Annoncer le marché, soigner le référencement et répondre à un avis · Activité 1.2",
+  idee:"L'association voulait annoncer son marché de Noël sur les réseaux sociaux, être mieux trouvée sur Internet et gérer un avis négatif sur un stand.",
+  obj:"Faire venir un maximum de visiteurs avec une publication conforme, être bien référencé et protéger l'image de l'association. Cible : les familles de la ville et les visiteurs.",
+  etapes:"1) J'ai choisi le visuel et la légende de la publication.\n2) J'ai choisi des mots-clés et hashtags utiles et appris où les placer.\n3) J'ai rédigé une réponse polie à l'avis négatif.",
+  outils:"Réseau social de l'association (simulé), mots-clés, hashtags, rédaction",
+  preuves:"Captures d'écran des tâches 3.1, 3.2 et 3.3 (mes réponses et les corrections visibles) ; ma légende et ma réponse à l'avis"}
+}
+,
+{id:"mb",num:4,bonus:true,bloc:"Bloc 3",act:"3.1 · 3.2 · 3.3",title:"Bonus · La hotline du marché",
+ tag:"⭐ Bonus · Bloc 3 · Accompagner les utilisateurs aux usages du numérique",
+ sub:"Tu as tout bouclé avant la fin ? Noëlle a trois petits dossiers en plus : dépanner, protéger les données et traduire un guide.",
+ chips:["3.1","3.2","3.3","Bonus","Individuel"],
+ who:"Noëlle Grandjean, coordinatrice",
+ post:"« Bravo, tu as tout bouclé ! Si tu as encore un peu de temps, la hotline du marché a besoin de toi : les bénévoles m'appellent pour tout et n'importe quoi, et j'ai aussi un guide en anglais que personne ne comprend. »",
+ comp:"Soutenir les utilisateurs (3.1) · Sensibiliser à la sécurité et aux données personnelles (3.2) · Exploiter de la documentation technique en anglais (3.3)",
+ taches:["Assurer le support de premier niveau aux utilisateurs","Participer au recensement des traitements sur les données à caractère personnel (RGPD)","Adapter en langue française de la documentation technique rédigée en langue anglaise"],
+ sit:"Pendant le marché, les bénévoles utilisent un lecteur de carte, un planning partagé et leurs téléphones. Ils appellent la hotline dès qu'un problème apparaît. L'association garde aussi des informations sur eux et vient de recevoir un guide uniquement en anglais.",
+ prob:"Comment aider vite les bénévoles, protéger leurs données personnelles et rendre un guide anglais utilisable par tous ?",
+ notions:[
+  {id:"mbn1",t:"Le support de premier niveau",p:"Je comprends le problème, je classe la demande (urgent, normal, peut attendre) et je propose d'abord le geste le plus simple, avant de conclure que c'est cassé.",ex:"« Le lecteur est-il allumé, chargé et connecté ? »"},
+  {id:"mbn2",t:"Les données personnelles (RGPD)",p:"Une donnée personnelle permet d'identifier une personne : nom, téléphone, photo… Un traitement, c'est collecter, garder ou utiliser ces données. On ne garde que ce qui est utile, pour une durée limitée, avec un accès restreint.",ex:"La liste des bénévoles avec leurs téléphones = un traitement de données."},
+  {id:"mbn3",t:"Adapter une documentation anglaise",p:"Je repère les mots clés, je comprends l'idée, puis je réécris en français simple, avec des phrases courtes, sans recopier le traducteur mot à mot.",ex:"reset your password = réinitialiser son mot de passe"}
+ ],
+ tasks:[
+ {id:"B.1",title:"Traite les tickets de la hotline",ref:"Assurer le support de premier niveau",notion:"mbn1",
+  explain:"Trois bénévoles t'appellent. Pour chaque ticket, tu choisis la priorité. Ensuite tu choisis la première action pour le ticket 1.",
+  hints:["Urgent = ça bloque le marché maintenant. Normal = gênant mais on peut contourner. Peut attendre = confort.","Sans lecteur de carte, les clients ne peuvent pas payer : c'est bloquant.","Ticket 1 urgent · ticket 2 normal · ticket 3 peut attendre. Première action : vérifier le plus simple (allumé, chargé, connecté)."],
+  blocks:[
+   {t:"cls",q:"Quelle priorité donnes-tu à chaque ticket ?",opts:[["","Choisis…"],["urg","Urgent"],["nor","Normal"],["att","Peut attendre"]],items:[
+    {t:"Ticket 1 · Hugo : « Le lecteur de carte du stand vin chaud ne marche plus, les clients ne peuvent pas payer ! »",a:"urg",why:"Les ventes sont bloquées : urgent."},
+    {t:"Ticket 2 · Inès : « Quand j'ouvre le planning, ça me dit accès refusé. »",a:"nor",why:"Gênant, mais Noëlle peut la renseigner le temps de corriger ses droits : normal."},
+    {t:"Ticket 3 · Un bénévole : « Comment changer la couleur de ma signature de mail ? »",a:"att",why:"C'est du confort : ça peut attendre."}]},
+   {t:"mcq",q:"Ticket 1 : quelle est ta première action ?",opts:["Lui demander si le lecteur est allumé, chargé et connecté, puis le redémarrer","Lui dire d'en racheter un tout de suite","Lui dire qu'on regardera lundi"],a:0,why:"On vérifie d'abord le plus simple, puis on redémarre."}]},
+ {id:"B.2",title:"Protège les données des bénévoles",ref:"Recenser les traitements de données (RGPD)",notion:"mbn2",
+  explain:"Tu coches les activités qui sont un traitement de données personnelles, puis tu choisis combien de temps garder les fiches.",
+  hints:["Pose-toi la question : est-ce que cela contient des informations sur des personnes précises ?","Un nom, un téléphone, une photo reconnaissable sont des données personnelles.","Le calendrier des horaires et le plan des chalets ne concernent aucune personne précise : ce ne sont pas des traitements de données personnelles."],
+  blocks:[
+   {t:"multi",q:"Coche les activités qui sont un traitement de données personnelles.",items:[
+    {t:"Les fiches d'inscription des bénévoles (nom, téléphone).",ok:true,why:"Ce sont des informations sur des personnes précises."},
+    {t:"Le groupe de messagerie de l'équipe (numéros de téléphone).",ok:true,why:"Des numéros de téléphone sont des données personnelles."},
+    {t:"Les photos des bénévoles publiées sur la page de l'association.",ok:true,why:"Une photo reconnaissable est une donnée personnelle."},
+    {t:"La liste des cotisations payées (nom + montant).",ok:true,why:"Elle relie un nom à un montant."},
+    {t:"Le calendrier des horaires du marché.",ok:false,why:"Il ne concerne aucune personne précise."},
+    {t:"Le plan des chalets.",ok:false,why:"Il ne concerne aucune personne précise."}]},
+   {t:"mcq",q:"Combien de temps gardes-tu les fiches d'inscription des bénévoles ?",opts:["Le temps nécessaire à l'événement, puis on les supprime","Pour toujours, au cas où","Jusqu'à ce qu'un bénévole les réclame"],a:0,why:"On garde les données le temps utile, pas plus."}]},
+ {id:"B.3",title:"Rends le guide anglais utilisable",ref:"Adapter de la documentation en anglais",notion:"mbn3",
+  explain:"Tu lis un extrait de guide en anglais, tu associes les expressions à leur sens, puis tu réécris une étape en français simple.",
+  hints:["Repère d'abord les mots que tu connais : email, link, password, login.","« Within 30 minutes » parle d'une durée.","Forgot password? = Mot de passe oublié ? · login page = page de connexion · within 30 minutes = dans les 30 minutes."],
+  blocks:[
+   {t:"en",html:"<b>Reset your password</b><ol><li>Click <b>\"Forgot password?\"</b> on the login page.</li><li>Enter the email address linked to your account, then click <b>\"Send reset link\"</b>.</li><li>Open the link <b>within 30 minutes</b>.</li></ol><span style=\"font-size:.85rem\">Extrait inventé pour l'exercice.</span>"},
+   {t:"cls",q:"Associe chaque expression anglaise à sa traduction.",opts:[["","Choisis…"],["a","Mot de passe oublié ?"],["b","Saisis l'adresse e-mail liée à ton compte"],["c","dans les 30 minutes"],["d","page de connexion"]],items:[
+    {t:"\"Forgot password?\"",a:"a",why:"« Forgot » = oublié."},
+    {t:"Enter the email address linked to your account",a:"b",why:"Enter = saisir, linked to = lié à."},
+    {t:"within 30 minutes",a:"c",why:"Within = dans un délai de."},
+    {t:"login page",a:"d",why:"Login = connexion."}]},
+   {t:"write",id:"wb3",label:"Réécris l'étape 2 en français simple pour les bénévoles (1 à 2 phrases).",ph:"Étape 2 : …",
+    model:"« Étape 2 : écris l'adresse e-mail que tu utilises pour te connecter, puis clique sur le bouton pour recevoir ton lien. »",
+    checks:["Ma phrase est courte et claire","Je n'ai pas recopié le traducteur mot à mot"]}]}
+ ],
+ auto:[
+  {c:"Assurer le support de premier niveau aux utilisateurs",lv:["Je ne sais pas classer une demande ni quoi proposer.","Je classe certaines demandes mais je propose parfois une action peu adaptée.","Je classe correctement les demandes et je propose d'abord le geste le plus simple.","Je classe correctement, je propose la bonne action et je sais expliquer pourquoi."]},
+  {c:"Participer au recensement des traitements sur les données à caractère personnel (RGPD)",lv:["Je ne sais pas ce qu'est une donnée personnelle.","Je reconnais quelques données personnelles mais je me trompe sur d'autres.","Je repère les traitements de données et je sais combien de temps les garder.","Je repère tous les traitements et je justifie la durée de conservation."]},
+  {c:"Adapter en langue française de la documentation technique rédigée en langue anglaise",lv:["Je ne comprends pas le guide anglais.","Je comprends quelques mots mais ma version française est confuse.","Ma version française est claire et fidèle au guide.","Ma version est claire, fidèle, simple et adaptée aux bénévoles."]}
+ ],
+ pf:{titre:"Dépanner, protéger les données et adapter un guide anglais · Activités 3.1, 3.2, 3.3",
+  idee:"Les bénévoles appelaient la hotline, l'association gardait des données sur eux et venait de recevoir un guide en anglais.",
+  obj:"Dépanner vite, protéger les données personnelles et rendre le guide utilisable. Cible : les bénévoles de l'association.",
+  etapes:"1) J'ai priorisé les tickets et choisi la première action.\n2) J'ai repéré les traitements de données et la durée de conservation.\n3) J'ai compris le guide anglais et réécrit une étape en français.",
+  outils:"Hotline (simulée), registre des traitements, dictionnaire en ligne",
+  preuves:"Captures d'écran des tâches B.1, B.2 et B.3 ; mon étape réécrite en français"}
+}
+];
+
+const LIVR={"1.1":"Classement des fichiers et règle de nommage","1.2":"Règles de partage du Drive","1.3":"Note d'analyse des ventes","2.1":"Fiche d'accès de la nouvelle bénévole","2.2":"Procédure de départ d'un bénévole","2.3":"Signalement d'un mail suspect","3.1":"Publication d'annonce du marché","3.2":"Mots-clés et référencement","3.3":"Réponse à un avis client","B.1":"Journal de tickets de la hotline","B.2":"Recensement des traitements de données","B.3":"Guide adapté en français"};
+
+const CAP={"1.1":"ton classement des fichiers et le nom choisi, avec la correction visible","1.2":"tes réglages de partage, avec la correction visible","1.3":"le tableau des ventes avec tes totaux et ton conseil","2.1":"les accès que tu as choisis pour Inès, avec la correction visible","2.2":"tes actions de départ et la procédure que tu as écrite","2.3":"le mail avec les parties suspectes que tu as marquées en rouge","3.1":"le visuel et la légende que tu as choisis ou écrits","3.2":"tes mots-clés cochés, avec la correction visible","3.3":"l'avis de la cliente et ta réponse","B.1":"tes priorités de tickets avec la correction visible","B.2":"tes traitements de données cochés, avec la correction visible","B.3":"ton étape réécrite en français et les expressions associées"};
+/* ================= MOTEUR ================= */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const byId=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KEY="challenge-noel-sno-v1";
+const defS=()=>({pre:"",nom:"",cl:"",cap:{},ans:{},pts:{},chk:{},hints:{},auto:{},fiche:{},tab:"accueil",timer:{dur:55,state:"idle",endAt:0,left:3300}});
+let S=defS();
+try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);S=Object.assign(defS(),o);S.timer=Object.assign(defS().timer,o.timer||{})}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const T=S.timer;
+try{const mp=new URLSearchParams(location.search).get("min");const n=parseInt(mp,10);if(n>=10&&n<=180&&T.state==="idle"){T.dur=n;T.left=n*60}}catch(e){}
+
+/* ---------- aides au calcul ---------- */
+function taskMax(t){let m=0;t.blocks.forEach(b=>{if(b.t==="cls"||b.t==="multi"||b.t==="num")m+=b.items.length;else if(b.t==="mcq")m+=1;else if(b.t==="hot")m+=b.parts.length;else if(b.t==="write")m+=b.checks.length});return m}
+const allTasks=()=>MISSIONS.reduce((a,m)=>a.concat(m.tasks),[]);
+const MAIN=MISSIONS.filter(m=>!m.bonus),BONUS=MISSIONS.find(m=>m.bonus);
+const totalMax=()=>MAIN.reduce((a,m)=>a+missionMax(m),0);
+const xp=()=>Object.entries(S.pts).filter(e=>!e[0].startsWith("B.")).reduce((a,e)=>a+e[1],0);
+const bxp=()=>Object.entries(S.pts).filter(e=>e[0].startsWith("B.")).reduce((a,e)=>a+e[1],0);
+const bonusOpen=()=>MAIN.every(missionDone);
+const active=m=>!m.bonus||m.tasks.some(t=>S.chk[t.id]);
+const missionDone=m=>m.tasks.every(t=>S.chk[t.id]);
+const hintCount=()=>Object.values(S.hints).reduce((a,b)=>a+b,0);
+const missionPts=m=>m.tasks.reduce((a,t)=>a+(S.pts[t.id]||0),0);
+const missionMax=m=>m.tasks.reduce((a,t)=>a+taskMax(t),0);
+
+/* ---------- rendu des blocs ---------- */
+function blockHtml(b,k){
+ if(b.t==="cls"){
+  return `<p class="bq">${esc(b.q)}</p>`+b.items.map((it,i)=>{const kk=k+"-"+i;
+   return `<div class="irow sel" id="r-${kk}"><span>${esc(it.t)}</span><select data-k="${kk}" aria-label="${esc(it.t)}">${b.opts.map(o=>`<option value="${o[0]}"${(S.ans[kk]||"")===o[0]?" selected":""}>${esc(o[1])}</option>`).join("")}</select><p class="fb" id="f-${kk}" hidden></p></div>`}).join("");
+ }
+ if(b.t==="mcq"){
+  return `<div id="r-${k}"><p class="bq">${esc(b.q)}</p>`+b.opts.map((o,i)=>`<label class="opt"><input type="radio" name="${k}" value="${i}" data-k="${k}"${S.ans[k]===String(i)?" checked":""}><span>${esc(o)}</span></label>`).join("")+`<p class="fb" id="f-${k}" hidden></p></div>`;
+ }
+ if(b.t==="multi"){
+  return `<p class="bq">${esc(b.q)}</p>`+b.items.map((it,i)=>{const kk=k+"-"+i;
+   return `<div class="irow" id="r-${kk}"><label class="opt"><input type="checkbox" data-k="${kk}"${S.ans[kk]?" checked":""}><span>${esc(it.t)}</span></label><p class="fb" id="f-${kk}" hidden></p></div>`}).join("");
+ }
+ if(b.t==="num"){
+  return `<p class="bq">${esc(b.q)}</p>`+b.items.map((it,i)=>{const kk=k+"-"+i;
+   return `<div class="irow" id="r-${kk}"><label for="i-${kk}">${esc(it.q)}</label><input type="text" inputmode="numeric" autocomplete="off" id="i-${kk}" data-k="${kk}" value="${esc(S.ans[kk]||"")}" style="max-width:160px"><p class="fb" id="f-${kk}" hidden></p></div>`}).join("");
+ }
+ if(b.t==="hot"){
+  return `<p class="bq">${esc(b.q)}</p><div class="mail"><div class="mh">Boîte de réception · association Épinal en fête</div>`+b.parts.map(p=>{const kk=k+"-"+p.id;
+   return `<div id="r-${kk}"><button type="button" class="mp" data-hot="${kk}" aria-pressed="${S.ans[kk]?"true":"false"}">${p.t}</button><p class="fb" id="f-${kk}" hidden style="margin:0 8px 6px"></p></div>`}).join("")+`</div>`;
+ }
+ if(b.t==="write"){
+  const k2=k;
+  return `<div class="writer"><label class="lbl" for="i-${k2}">${esc(b.label)}</label><textarea id="i-${k2}" data-k="${k2}" placeholder="${esc(b.ph)}">${esc(S.ans[k2]||"")}</textarea>
+  <p class="small" style="margin:8px 0 2px">Quand tu as écrit, coche ce que tu as fait :</p><div class="autochk">${b.checks.map((c,i)=>`<label><input type="checkbox" data-k="${k2}-c${i}"${S.ans[k2+"-c"+i]?" checked":""}><span>${esc(c)}</span></label>`).join("")}</div>
+  <div class="actions" style="margin-top:6px"><button class="aid" type="button" data-act="model" data-k="${k2}">👀 Voir un modèle</button></div>
+  <div class="model" id="m-${k2}" hidden><h4>Modèle</h4><div class="mt">${esc(b.model)}</div><p class="small" style="margin:0;color:var(--ink)">Ce n'est qu'un exemple : ta réponse peut être différente.</p></div><p class="fb" id="f-${k2}" hidden></p></div>`;
+ }
+ if(b.t==="ventes"){
+  const max=Math.max(...VENTES.stands.flatMap(s=>s.v));
+  const tbl=`<div class="tblwrap"><table class="data"><caption class="small" style="text-align:left;padding-bottom:4px">Nombre de ventes pendant le week-end d'essai</caption><thead><tr><th>Stand</th>${VENTES.jours.map(j=>`<th>${j}</th>`).join("")}</tr></thead><tbody>${VENTES.stands.map(s=>`<tr><td>${s.n}</td>${s.v.map(v=>`<td>${v}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  const ch=`<div class="lg">${VENTES.stands.map(s=>`<span><i style="background:${s.c}"></i>${s.n}</span>`).join("")}</div><div class="chart" role="img" aria-label="Graphique en barres des ventes par jour et par stand">${VENTES.jours.map((j,ji)=>`<div class="day">${VENTES.stands.map(s=>`<div class="bar" style="height:${Math.round(s.v[ji]/max*100)}%;background:${s.c}" title="${s.n} · ${j} : ${s.v[ji]}"></div>`).join("")}</div>`).join("")}</div><div class="cl">${VENTES.jours.map(j=>`<span>${j}</span>`).join("")}</div>`;
+  return tbl+ch;
+ }
+ if(b.t==="avis"){
+  return `<div class="review"><div><b>Camille R.</b> <span class="stars" aria-label="2 étoiles sur 5">★★☆☆☆</span></div><p style="margin:4px 0 0">« 40 minutes d'attente au stand de crêpes et la vendeuse n'était pas aimable. Je suis déçue. »</p></div>`;
+ }
+ if(b.t==="en")return `<div class="en" lang="en">${b.html}</div>`;
+ return "";
+}
+function taskHtml(m,t){
+ const n=S.hints[t.id]||0;
+ return `<article class="task" id="t-${t.id}"><header><span class="n">${t.id}</span><h3>${esc(t.title)}</h3><span class="ref">${esc(t.ref)}</span></header><div class="body">
+ <div class="aids"><button class="aid" type="button" data-act="explain" data-t="${t.id}">❓ Explique-moi</button><button class="aid sos" type="button" data-act="hint" data-t="${t.id}">🆘 Coup de pouce <span id="hc-${t.id}">(${n}/3)</span></button><button class="aid not" type="button" data-act="notion" data-n="${t.notion}" data-m="${m.id}">📚 Notion de cours</button></div>
+ <div class="expl" id="e-${t.id}" hidden><b>En clair :</b> ${esc(t.explain)}</div>
+ <div id="h-${t.id}">${hintsHtml(t)}</div>
+ ${t.blocks.map((b,bi)=>blockHtml(b,t.id+"-"+bi)).join("")}
+ <div class="cap">📸 <b>Capture d'écran à garder :</b> après « Vérifier », capture ${esc(CAP[t.id]||"ta page")}.</div>
+ <div class="actions"><button class="btn" type="button" data-act="check" data-t="${t.id}">Vérifier</button><span class="res" id="res-${t.id}"></span></div>
+ </div></article>`;
+}
+function hintsHtml(t){const n=S.hints[t.id]||0;let h="";for(let i=0;i<n;i++)h+=`<div class="hint"><b>Coup de pouce ${i+1}/3 ·</b> ${esc(t.hints[i])}</div>`;return h}
+function autoHtml(m){
+ return `<div class="card"><h3>Mon auto-évaluation</h3><p class="small">Pour chaque critère, choisis la phrase qui te ressemble le plus. Sois honnête : c'est pour toi et pour ton portfolio.</p>`+m.auto.map((a,i)=>{const kk=m.id+"-"+i;
+  return `<div class="grow"><div class="st">${esc(a.c)}</div><div class="lv">${LV.map((l,j)=>`<label class="l${j}"><input type="radio" name="au-${kk}" value="${j}" data-au="${kk}"${S.auto[kk]===j?" checked":""}><span class="nm">${l}</span>${esc(a.lv[j])}</label>`).join("")}</div></div>`}).join("")+`<div class="actions">${m.num<3?`<button class="btn" type="button" data-go="m${m.num+1}">Mission suivante</button>`:`<button class="btn" type="button" data-go="portfolio">Aller à mon portfolio</button>`}${m.id==="m3"?`<button class="btn ghost" type="button" data-go="mb">⭐ Bonus</button>`:""}</div></div>`;
+}
+function missionHtml(m){
+ return `<section class="page ${m.id}" id="p-${m.id}">
+ <div class="mhead"><span class="tg">${esc(m.tag)}</span><h2>${esc(m.title)}</h2><p style="margin:0;max-width:62ch">${esc(m.sub)}</p><div class="chips">${m.chips.map(c=>`<span class="chip">${c}</span>`).join("")}</div></div>
+ <div class="postit"><div class="who">${esc(m.who)}</div>${esc(m.post)}</div>
+ <div class="sit"><div class="box"><h4>Mise en situation</h4><p style="margin:0">${esc(m.sit)}</p></div><div class="box q"><h4>Problématique</h4><p style="margin:0">${esc(m.prob)}</p></div></div>
+ <div class="box" style="margin-bottom:14px"><h4>Référentiel · compétence visée</h4><p style="margin:0 0 4px"><b>${esc(m.comp)}</b></p><ul>${m.taches.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>
+ <details class="notions" id="nd-${m.id}"><summary>Notions de cours à connaître</summary><div class="ncards">${m.notions.map(n=>`<div class="ncard" id="nc-${n.id}"><h4>${esc(n.t)}</h4><p>${esc(n.p)}</p><div class="ex"><b>Exemple :</b> ${esc(n.ex)}</div></div>`).join("")}</div></details>
+ ${m.tasks.map(t=>taskHtml(m,t)).join("")}
+ ${autoHtml(m)}
+ </section>`;
+}
+
+/* ---------- vérification ---------- */
+function mark(kk,ok,why){
+ const r=byId("r-"+kk),f=byId("f-"+kk);
+ if(r){r.classList.remove("ok","ko");r.classList.add(ok?"ok":"ko")}
+ if(f){f.hidden=false;f.className="fb "+(ok?"ok":"ko");f.textContent=(ok?"✔ ":"✘ ")+why}
+}
+function checkBlock(b,k){
+ let got=0,max=0;
+ if(b.t==="cls"){b.items.forEach((it,i)=>{const kk=k+"-"+i,ok=(S.ans[kk]||"")===it.a;mark(kk,ok,it.why);if(ok)got++});max=b.items.length}
+ else if(b.t==="mcq"){const ok=S.ans[k]===String(b.a);mark(k,ok,b.why);got=ok?1:0;max=1}
+ else if(b.t==="multi"){b.items.forEach((it,i)=>{const kk=k+"-"+i,ok=!!S.ans[kk]===it.ok;mark(kk,ok,it.why);if(ok)got++});max=b.items.length}
+ else if(b.t==="num"){b.items.forEach((it,i)=>{const kk=k+"-"+i,v=parseInt(String(S.ans[kk]||"").replace(/[\s  ]/g,""),10),ok=v===it.a;mark(kk,ok,it.why);if(ok)got++});max=b.items.length}
+ else if(b.t==="hot"){b.parts.forEach(p=>{const kk=k+"-"+p.id,ok=!!S.ans[kk]===p.sus;mark(kk,ok,p.why);const btn=$(`[data-hot="${kk}"]`);if(btn){btn.classList.remove("ok","ko");btn.classList.add(ok?"ok":"ko")}if(ok)got++});max=b.parts.length}
+ else if(b.t==="write"){
+  const f=byId("f-"+k),txt=(S.ans[k]||"").trim();max=b.checks.length;
+  if(txt.length<15){f.hidden=false;f.className="fb ko";f.textContent="Écris d'abord ta réponse, puis coche ce que tu as fait."}
+  else{b.checks.forEach((c,i)=>{if(S.ans[k+"-c"+i])got++});f.hidden=false;f.className="fb ok";f.textContent="✔ Réponse enregistrée : "+got+" critère"+(got>1?"s":"")+" sur "+max+". Compare avec le modèle."}
+ }
+ return [got,max];
+}
+function checkTask(t){
+ let got=0,max=0;
+ t.blocks.forEach((b,bi)=>{const r=checkBlock(b,t.id+"-"+bi);got+=r[0];max+=r[1]});
+ S.chk[t.id]=true;S.pts[t.id]=Math.max(S.pts[t.id]||0,got);save();
+ const res=byId("res-"+t.id);
+ res.textContent=got===max?"⭐ Bravo, tout est juste ! "+got+"/"+max:"⭐ "+got+"/"+max+" · relis les corrections, corrige et revérifie.";
+ res.style.color=got===max?"var(--good)":"var(--warn)";
+ refresh();
+}
+
+/* ---------- score et onglets ---------- */
+function refresh(){
+ const b=bxp();
+ byId("xp").textContent=xp()+(b?" +"+b:"");
+ const d=MAIN.filter(missionDone).length;
+ byId("mdone").textContent=d+"/3";
+ MISSIONS.forEach(m=>{const bt=$(`#tabs [data-t="${m.id}"]`);bt.classList.toggle("fin",missionDone(m))});
+ byId("tabMb").classList.toggle("locked",!bonusOpen());
+ byId("bXp").textContent=xp()+"/"+totalMax();byId("bMis").textContent=d+"/3";byId("bHint").textContent=hintCount();
+ $$(".stat[data-m]").forEach(el=>{const m=MISSIONS.find(x=>x.id===el.dataset.m);el.textContent=statLine(m)});
+ byId("pfText").value=portfolioText();
+}
+let toastT;function toast(msg){const t=byId("toast");t.textContent=msg;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,4200)}
+function statLine(m){
+ const au=m.auto.map((a,i)=>{const v=S.auto[m.id+"-"+i];return v===undefined?"non évalué":LV[v]}).join(" · ");
+ const h=m.tasks.reduce((a,t)=>a+(S.hints[t.id]||0),0);
+ return "⭐ "+missionPts(m)+"/"+missionMax(m)+" · 🆘 "+h+" coup"+(h>1?"s":"")+" de pouce · Auto-évaluation : "+au;
+}
+function show(t){
+ if(t==="mb"&&!bonusOpen()){toast("🔒 Le bonus s'ouvre quand tu as terminé les 3 missions : clique sur « Vérifier » à la fin de chaque défi.");return}
+ S.tab=t;
+ $$("section.page").forEach(p=>p.classList.toggle("on",p.id==="p-"+t));
+ $$("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t?"true":"false"));
+ if(t==="portfolio")renderFiches();
+ window.scrollTo(0,0);save();
+}
+
+/* ---------- portfolio ---------- */
+const FIELDS=[["titre","Titre et compétence","i","wide"],["lieu","Où ?","i"],["quand","Quand ?","i"],["idee","L'idée de départ","t","wide"],["obj","Les objectifs et la cible","t"],["etapes","Les étapes","t"],["outils","Les outils numériques","t"],["preuves","Les preuves","t"],["reussite","Ma réussite","t","","Ce qui a bien marché : "],["difficulte","Ma difficulté","t","","J'ai eu du mal à… alors j'ai… "],["amelioration","Mon amélioration","t","","La prochaine fois, je… "]];
+const today=()=>{try{return new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})}catch(e){return ""}};
+function getF(m,f){const k=m.id+"."+f;if(S.fiche[k]!==undefined)return S.fiche[k];if(f==="lieu")return "En classe (situation simulée)";if(f==="quand")return today();return m.pf[f]||""}
+function renderFiches(){
+ byId("fiches").innerHTML=MISSIONS.filter(active).map(m=>`<article class="fiche ${m.id==="m3"?"f3":m.id==="mb"?"f4":"f1"}"><div class="fh"><h3>${m.bonus?"⭐ ":""}Fiche ${m.bonus?"bonus":m.num} · ${esc(m.title.replace("Bonus · ",""))} (${esc(m.bloc)}, ${m.act})</h3><button class="btn" type="button" data-pdf="${m.id}">📄 Exporter cette mission en PDF</button></div><div class="stat" data-m="${m.id}">${esc(statLine(m))}</div><div class="fb2">`+FIELDS.map(f=>{
+  const id="pf-"+m.id+"-"+f[0],v=getF(m,f[0]);
+  return `<div class="${f[3]||""}"><label for="${id}">${f[1]}</label>`+(f[2]==="i"?`<input type="text" id="${id}" data-f="${m.id}.${f[0]}" value="${esc(v)}">`:`<textarea id="${id}" data-f="${m.id}.${f[0]}" placeholder="${esc(f[4]||"")}">${esc(v)}</textarea>`)+`</div>`}).join("")+`<div class="wide"><label>📸 Captures d'écran à ajouter à mon dossier (coche quand c'est fait)</label><div class="capl">${m.tasks.map(t=>`<label><input type="checkbox" data-cap="${t.id}"${S.cap[t.id]?" checked":""}><span>Tâche ${t.id} : ${esc(CAP[t.id])}</span></label>`).join("")}</div></div></div></article>`).join("");
+ refresh();grow();
+}
+function grow(){$$(".fiche textarea").forEach(t=>{t.style.height="auto";t.style.height=(t.scrollHeight+4)+"px"})}
+function who(){return (S.pre+" "+S.nom).trim()||"Stagiaire"}
+function portfolioText(){
+ let t="PORTFOLIO · Challenge de Noël · Marché d'Épinal en fête\n"+who()+(S.cl?" · "+S.cl:"")+"\n";
+ MISSIONS.filter(active).forEach(m=>{
+  t+="\n=== FICHE "+(m.bonus?"BONUS":m.num)+" · "+m.title+" ("+m.bloc+", activité "+m.act+") ===\n"+statLine(m)+"\n";
+  FIELDS.forEach(f=>{t+="\n"+f[1]+" :\n"+getF(m,f[0])+"\n"});
+  t+="\nCaptures d'écran :\n"+m.tasks.map(x=>(S.cap[x.id]?"[x] ":"[ ] ")+"Tâche "+x.id+" : "+CAP[x.id]).join("\n")+"\n";
+ });
+ return t;
+}
+const BC={m1:"#6A1B9A",m2:"#6A1B9A",m3:"#1A3A5C",mb:"#1F6B3A"};
+const LVC=["#B3261E","#C05B20","#5E8A1F","#17693B"];
+const TH='style="border:1px solid #999;padding:3px 6px;text-align:left;background:#EEE;font-size:9.5pt"',TD='style="border:1px solid #999;padding:3px 6px;vertical-align:top;font-size:9.5pt"';
+const tableHtml=(head,rows)=>`<table style="width:100%;border-collapse:collapse;margin:4px 0 8px"><tr>${head.map(h=>`<th ${TH}>${h}</th>`).join("")}</tr>${rows.map(r=>`<tr style="page-break-inside:avoid">${r.map(c=>`<td ${TD}>${c}</td>`).join("")}</tr>`).join("")}</table>`;
+const strip=h=>String(h).replace(/<[^>]+>/g,"");
+function ansDoc(t){
+ let h=`<h3 style="margin:12px 0 4px;font-size:11pt;border-bottom:1px solid #999">${esc(LIVR[t.id]||t.title)} <span style="font-weight:400;font-size:9pt">· tâche ${t.id}</span></h3>`;
+ if(!S.chk[t.id])return h+`<p style="font-size:9.5pt;color:#555;margin:2px 0">Non réalisée.</p>`;
+ t.blocks.forEach((b,bi)=>{const k=t.id+"-"+bi;
+  if(b.t==="cls"){h+=tableHtml([esc(b.q),"Choix retenu"],b.items.map((it,i)=>{const v=S.ans[k+"-"+i]||"",o=b.opts.find(x=>x[0]===v);return [esc(it.t),o&&v?esc(o[1]):"—"]}))}
+  else if(b.t==="mcq"){const v=S.ans[k];h+=`<p style="margin:3px 0;font-size:10pt"><b>${esc(b.q)}</b><br>→ ${v!==undefined?esc(b.opts[+v]):"—"}</p>`}
+  else if(b.t==="multi"){const ch=b.items.filter((it,i)=>S.ans[k+"-"+i]);h+=`<p style="margin:3px 0 1px;font-size:10pt"><b>${esc(b.q)}</b></p><ul style="margin:0 0 4px;padding-left:18px;font-size:10pt">${ch.length?ch.map(it=>`<li>${esc(it.t)}</li>`).join(""):"<li>—</li>"}</ul>`}
+  else if(b.t==="num"){h+=tableHtml([esc(b.q),"Résultat"],b.items.map((it,i)=>[esc(it.q),esc(S.ans[k+"-"+i]||"—")]))}
+  else if(b.t==="hot"){const ch=b.parts.filter(p=>S.ans[k+"-"+p.id]);h+=`<p style="margin:3px 0 1px;font-size:10pt"><b>Éléments signalés comme suspects</b></p><ul style="margin:0 0 4px;padding-left:18px;font-size:10pt">${ch.length?ch.map(p=>`<li>${esc(strip(p.t))}</li>`).join(""):"<li>—</li>"}</ul>`}
+  else if(b.t==="write"){h+=`<p style="margin:3px 0 1px;font-size:10pt"><b>${esc(b.label)}</b></p><div style="border:1px solid #999;padding:6px 8px;min-height:40px;font-size:10pt;margin-bottom:4px">${esc(S.ans[k]||"(non rédigé)").replace(/\n/g,"<br>")}</div>`}
+ });
+ return h;
+}
+function missionDoc(m){
+ const c=BC[m.id];
+ const au=m.auto.map((a,i)=>{const v=S.auto[m.id+"-"+i];return [esc(a.c),v===undefined?"Non évalué":`<b style="color:${LVC[v]}">${LV[v]}</b>`,v===undefined?"—":esc(a.lv[v])]});
+ const hint=m.tasks.reduce((a,t)=>a+(S.hints[t.id]||0),0);
+ const sec=(t,body)=>`<h3 style="margin:12px 0 4px;font-size:11pt;color:${c}">${t}</h3>${body}`;
+ return `<div style="page-break-after:always;font-family:Arial,sans-serif;font-size:10.5pt;color:#000">
+ <table style="width:100%;border-collapse:collapse;margin-bottom:8px"><tr><td style="background:#12372A;color:#fff;padding:8px 12px;font-weight:bold">🎄 ÉPINAL EN FÊTE · Marché de Noël<div style="font-weight:normal;font-size:9pt">Association fictive · situation professionnelle simulée</div></td><td style="background:${c};color:#fff;padding:8px 12px;text-align:right;font-weight:bold">${m.bonus?"DOSSIER DE MISSION BONUS":"DOSSIER DE MISSION N° "+m.num}<div style="font-weight:normal;font-size:9pt">${esc(m.bloc)} · activité ${m.act}</div></td></tr></table>
+ <h2 style="margin:0 0 4px;font-size:15pt;color:${c}">${esc(m.title.replace("Bonus · ",""))}</h2>
+ <table style="width:100%;border-collapse:collapse;margin-bottom:6px"><tr><td ${TD}><b>Stagiaire</b> : ${esc(who())}</td><td ${TD}><b>Classe</b> : ${esc(S.cl||"—")}</td><td ${TD}><b>Date</b> : ${esc(getF(m,"quand"))}</td><td ${TD}><b>Lieu</b> : ${esc(getF(m,"lieu"))}</td></tr><tr><td ${TD} colspan="4"><b>Demandeuse</b> : Noëlle Grandjean, coordinatrice du marché</td></tr></table>
+ ${sec("1 · Compétences mobilisées",`<p style="margin:0 0 3px"><b>${esc(m.comp)}</b></p>`+tableHtml(["Critère d'évaluation","Auto-évaluation","Indicateur retenu"],au))}
+ ${sec("2 · Contexte et objectifs",`<p style="margin:0 0 3px"><b>Idée de départ.</b> ${esc(getF(m,"idee"))}</p><p style="margin:0"><b>Objectifs et cible.</b> ${esc(getF(m,"obj"))}</p>`)}
+ ${sec("3 · Livrables produits",m.tasks.map(ansDoc).join(""))}
+ ${sec("4 · Déroulement et outils",`<p style="margin:0 0 3px"><b>Étapes.</b><br>${esc(getF(m,"etapes")).replace(/\n/g,"<br>")}</p><p style="margin:0 0 3px"><b>Outils numériques.</b> ${esc(getF(m,"outils"))}</p><p style="margin:0 0 3px"><b>Preuves.</b> ${esc(getF(m,"preuves"))}</p><p style="margin:0 0 2px"><b>Captures d'écran jointes au dossier</b> (à ajouter à côté de ce PDF) :</p><ul style="margin:0;padding-left:18px;list-style:none;font-size:10pt">${m.tasks.map(x=>`<li>${S.cap[x.id]?"☑":"☐"} Tâche ${x.id} : ${esc(CAP[x.id])}</li>`).join("")}</ul>`)}
+ ${sec("5 · Analyse réflexive",tableHtml(["Réussite","Difficulté","Amélioration"],[[esc(getF(m,"reussite")||"—").replace(/\n/g,"<br>"),esc(getF(m,"difficulte")||"—").replace(/\n/g,"<br>"),esc(getF(m,"amelioration")||"—").replace(/\n/g,"<br>")]]))}
+ <p style="font-size:9.5pt;margin:6px 0">⭐ ${missionPts(m)}/${missionMax(m)} · 🆘 ${hint} coup${hint>1?"s":""} de pouce utilisé${hint>1?"s":""}</p>
+ <table style="width:100%;border-collapse:collapse;margin-top:8px;page-break-inside:avoid"><tr><td style="height:70px;border:1px solid #999;padding:4px 8px;vertical-align:top;font-size:9.5pt;width:60%"><b>Appréciation de l'enseignante / de la tutrice</b></td><td style="border:1px solid #999;padding:4px 8px;vertical-align:top;font-size:9.5pt"><b>Visa et date</b></td></tr></table>
+ </div>`;
+}
+function printDocs(list){
+ const b=byId("printBox");b.innerHTML=list.map(missionDoc).join("");
+ window.print();
+}
+const printPortfolio=()=>printDocs(MISSIONS.filter(active));
+function downloadJson(){
+ const o={app:"challenge-noel-sno",v:1,date:new Date().toISOString(),prenom:S.pre,nom:S.nom,classe:S.cl,etoiles:xp(),max:totalMax(),coupsDePouce:S.hints,points:S.pts,autoEvaluation:S.auto,captures:S.cap,reponses:S.ans,fiches:Object.fromEntries(MISSIONS.filter(active).map(m=>[m.id,Object.fromEntries(FIELDS.map(f=>[f[0],getF(m,f[0])]))])),tempsRestantSecondes:remaining()};
+ const blob=new Blob([JSON.stringify(o,null,1)],{type:"application/json"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+ a.download="challenge-noel_"+(who().replace(/[^\p{L}\p{N}]+/gu,"-")||"eleve")+".json";
+ document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
+}
+
+/* ---------- chrono ---------- */
+function remaining(){return T.state==="run"?Math.max(0,Math.ceil((T.endAt-Date.now())/1000)):T.left}
+const mmss=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+const said={};
+function say(k,txt){if(!said[k]){said[k]=1;byId("live").textContent=txt}}
+function tick(){
+ let r=remaining();
+ if(T.state==="run"&&r<=0){T.state="end";T.left=0;save();r=0}
+ const c=byId("chrono");c.textContent=mmss(r);
+ c.classList.toggle("warn",T.state!=="idle"&&r<=600&&r>180);c.classList.toggle("crit",T.state!=="idle"&&r<=180);
+ const bt=byId("tStart");bt.textContent=T.state==="run"?"Pause":T.state==="pause"?"Reprendre":T.state==="end"?"Terminé":"Démarrer";bt.disabled=T.state==="end";
+ const al=byId("alert"),pf=byId("tabPf");
+ if(T.state==="end"){al.hidden=false;al.className="alert end";al.textContent="⏰ Temps écoulé : termine ton portfolio et enregistre-le.";pf.classList.add("pulse")}
+ else if(T.state!=="idle"&&r<=660){al.hidden=false;al.className="alert";al.textContent="🎁 Il reste moins de 11 minutes : passe à ton portfolio !";pf.classList.add("pulse")}
+ else{al.hidden=true;pf.classList.remove("pulse")}
+ if(T.state==="run"){if(r<=600)say("10","Il reste 10 minutes.");if(r<=300)say("5","Il reste 5 minutes.");if(r<=60)say("1","Il reste une minute.");if(r<=0)say("0","Temps écoulé.")}
+}
+function startPause(){
+ if(T.state==="idle"||T.state==="pause"){T.state="run";T.endAt=Date.now()+T.left*1000}
+ else if(T.state==="run"){T.left=remaining();T.state="pause"}
+ save();tick();
+}
+function resetTimer(){T.state="idle";T.left=T.dur*60;T.endAt=0;for(const k in said)delete said[k];save();tick()}
+
+/* ---------- initialisation ---------- */
+byId("missions").innerHTML=MISSIONS.map(missionHtml).join("");
+byId("inPre").value=S.pre;byId("inNom").value=S.nom;byId("inCl").value=S.cl;
+byId("durIn").value=T.dur;byId("durTxt").textContent=T.dur;
+(function snow(){const s=$(".snow");for(let i=0;i<16;i++){const e=document.createElement("span");e.textContent="❄";e.style.left=(Math.random()*100)+"%";e.style.animationDuration=(5+Math.random()*7)+"s";e.style.animationDelay=(-Math.random()*10)+"s";e.style.fontSize=(10+Math.random()*10)+"px";s.appendChild(e)}})();
+
+document.addEventListener("click",e=>{
+ const g=e.target.closest("[data-go]");if(g){show(g.dataset.go);return}
+ const pd=e.target.closest("[data-pdf]");if(pd){printDocs([MISSIONS.find(x=>x.id===pd.dataset.pdf)]);return}
+ const a=e.target.closest("[data-act]");
+ if(a){
+  const act=a.dataset.act;
+  if(act==="explain"){const el=byId("e-"+a.dataset.t);el.hidden=!el.hidden}
+  else if(act==="hint"){const t=allTasks().find(x=>x.id===a.dataset.t),n=S.hints[t.id]||0;if(n<3){S.hints[t.id]=n+1;byId("h-"+t.id).innerHTML=hintsHtml(t);byId("hc-"+t.id).textContent="("+(n+1)+"/3)";if(n+1>=3)a.disabled=true;save();refresh()}}
+  else if(act==="notion"){const d=byId("nd-"+a.dataset.m);d.open=true;const c=byId("nc-"+a.dataset.n);c.classList.remove("flash");void c.offsetWidth;c.classList.add("flash");c.scrollIntoView({behavior:"smooth",block:"center"})}
+  else if(act==="check"){checkTask(allTasks().find(x=>x.id===a.dataset.t))}
+  else if(act==="model"){const m=byId("m-"+a.dataset.k);m.hidden=!m.hidden}
+  return;
+ }
+ const h=e.target.closest("[data-hot]");
+ if(h){const k=h.dataset.hot;S.ans[k]=!S.ans[k];h.setAttribute("aria-pressed",S.ans[k]?"true":"false");save()}
+});
+document.addEventListener("input",e=>{
+ const el=e.target;
+ if(el.dataset.k!==undefined){S.ans[el.dataset.k]=el.type==="checkbox"?el.checked:el.value;save()}
+ else if(el.dataset.f!==undefined){S.fiche[el.dataset.f]=el.value;save();if(el.tagName==='TEXTAREA'){el.style.height='auto';el.style.height=(el.scrollHeight+4)+'px'}byId("pfText").value=portfolioText()}
+ else if(el.dataset.cap!==undefined){S.cap[el.dataset.cap]=el.checked;save();byId("pfText").value=portfolioText()}
+ else if(el.dataset.au!==undefined){S.auto[el.dataset.au]=parseInt(el.value,10);save();refresh()}
+});
+byId("inPre").addEventListener("input",e=>{S.pre=e.target.value;save()});
+byId("inNom").addEventListener("input",e=>{S.nom=e.target.value;save()});
+byId("inCl").addEventListener("input",e=>{S.cl=e.target.value;save()});
+$$("#tabs button").forEach(b=>b.addEventListener("click",()=>show(b.dataset.t)));
+byId("tStart").addEventListener("click",startPause);
+byId("tReset").addEventListener("click",()=>{if(T.state==="idle"||confirm("Remettre le chrono à zéro ?"))resetTimer()});
+byId("durBtn").addEventListener("click",()=>{
+ const msg=byId("durMsg");
+ if(T.state!=="idle"){msg.textContent="Remets d'abord le chrono à zéro (bouton ↺).";return}
+ const n=parseInt(byId("durIn").value,10);
+ if(!(n>=10&&n<=180)){msg.textContent="Choisis une durée entre 10 et 180 minutes.";return}
+ T.dur=n;T.left=n*60;byId("durTxt").textContent=n;save();tick();msg.textContent="Durée enregistrée : "+n+" minutes."
+});
+byId("pfPrint").addEventListener("click",printPortfolio);
+byId("pfCopy").addEventListener("click",()=>{
+ const ta=byId("pfText"),res=byId("pfRes");ta.value=portfolioText();
+ const done=()=>{res.textContent="✔ Copié !";setTimeout(()=>res.textContent="",2500)};
+ const fb=()=>{ta.select();try{document.execCommand("copy");done()}catch(e){res.textContent="Sélectionne le texte et copie-le (Ctrl+C)."}};
+ try{navigator.clipboard.writeText(ta.value).then(done,fb)}catch(e){fb()}
+});
+byId("pfJson").addEventListener("click",downloadJson);
+byId("resetBtn").addEventListener("click",()=>byId("resetAsk").hidden=false);
+byId("resetNo").addEventListener("click",()=>byId("resetAsk").hidden=true);
+byId("resetYes").addEventListener("click",()=>{try{localStorage.removeItem(KEY)}catch(e){}location.reload()});
+
+/* restaurer l'état visuel des coups de pouce */
+allTasks().forEach(t=>{if((S.hints[t.id]||0)>=3){const b=$(`[data-act="hint"][data-t="${t.id}"]`);if(b)b.disabled=true}});
+refresh();tick();setInterval(tick,500);
+show($("#p-"+S.tab)&&!(S.tab==="mb"&&!bonusOpen())?S.tab:"accueil");
+</script>
+</body>
+</html>
